@@ -2,7 +2,7 @@
   "api": "v1",
   "name": "校招信息查询 · 公开只读数据接口",
   "site": "https://campus-jobs.pages.dev",
-  "asOf": "2026-11-29T04:09:34.976Z",
+  "asOf": "2026-11-29T23:34:10.276Z",
   "counts": {
     "jobs": 8241,
     "internships": 1934,
@@ -31,7 +31,7 @@
       "path": "/data/jobs.json",
       "format": "rows-v3",
       "rows": 8241,
-      "bytes": 2160418,
+      "bytes": 2160625,
       "title": "校招岗位列表",
       "desc": "全部校招岗位，含公司、届次、批次、城市、学历、截止时间、投递地址。数据量大，建议配合详情分片使用。"
     },
@@ -47,7 +47,7 @@
       "path": "/data/jobs-detail-{0..15}.json",
       "format": "json",
       "rows": 8241,
-      "bytes": 32411552,
+      "bytes": 32372889,
       "title": "校招岗位详情分片",
       "desc": "按岗位 id 直接取值的 map，共 16 个分片。含公告链接、投递入口、专业要求与公告正文摘要。"
     },
@@ -63,7 +63,7 @@
       "path": "/data/facets.json",
       "format": "json",
       "rows": null,
-      "bytes": 42546,
+      "bytes": 42188,
       "title": "筛选维度聚合",
       "desc": "行业、城市、企业性质、学历、批次等维度的取值与计数，可用于自建筛选器或做分布分析。"
     },
@@ -111,7 +111,7 @@
       "path": "/data/changelog.json",
       "format": "json",
       "rows": null,
-      "bytes": 1376,
+      "bytes": 6439,
       "title": "每日变更记录",
       "desc": "相对上一日的岗位新增与移除，可用于增量同步而不是全量拉取。"
     },
@@ -119,7 +119,7 @@
       "path": "/data/fetch-health.json",
       "format": "json",
       "rows": null,
-      "bytes": 126243,
+      "bytes": 127045,
       "title": "采集健康度",
       "desc": "各来源最近一次抓取的状态与连续失败次数，便于判断某个来源是否停更。"
     }
