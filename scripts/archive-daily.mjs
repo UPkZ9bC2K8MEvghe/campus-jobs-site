@@ -9,7 +9,7 @@
  * 保留策略（默认 90 天）：
  *   仓库内只保留最近 ARCHIVE_KEEP_DAYS 天，更早的由 archive-to-release.mjs
  *   上传到 GitHub Release 长期保存，再从仓库里删掉，避免撞 GitHub 1 GB 仓库软限制。
- *   单日 gzip 约 1.6 MB，90 天约 145 MB，在安全范围内。
+ *   单日 gzip 实测约 750 KB，90 天约 68 MB，在安全范围内。
  *
  * 输出：
  *   data/archive/YYYY-MM-DD.json.gz   当日全量快照
@@ -33,8 +33,11 @@ const ARCHIVE_DIR = path.join(DATA_DIR, 'archive');
 // CI runner 是 UTC，直接取 toISOString 会在北京时间早上 8 点前记成"昨天"。
 const KEEP_DAYS = Math.max(7, Number(process.env.ARCHIVE_KEEP_DAYS) || 90);
 
-// 进快照的文件：全量主表 + 筛选项 + 看板。明细分片（jobs-detail-*）体积大且能由主表还原，不重复存。
-const SNAPSHOT_FILES = ['jobs.json', 'internships.json', 'facets.json', 'dashboard.json'];
+// 进快照的文件：全量主表 + 筛选项 + 看板 + 当日变更明细。
+// changelog.json 是「本次构建 vs 上一次」的对比结果，每次构建被整体覆盖、仓库里只留最新一份，
+// 不归档就永久丢失——而它恰好是「今天新增/撤下了哪些岗位」的直接记录，属于每日更新数据的核心部分。
+// 明细分片（jobs-detail-*）体积大且能由主表还原，不重复存。
+const SNAPSHOT_FILES = ['jobs.json', 'internships.json', 'facets.json', 'dashboard.json', 'changelog.json'];
 
 function beijingDate(value = new Date()) {
   return new Date(new Date(value).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -88,15 +91,21 @@ async function main() {
     const payload = unpack(name, raw);
     const key = name.replace(/\.json$/, '');
     files[key] = payload;
-    const n = countRows(payload);
-    if (n !== null) counts[key] = n;
+    if (key === 'changelog') {
+      // changelog 是键值结构，记条数没意义；真正有用的是当天新增/撇下了多少岗位
+      counts.changelogAdded = (payload.added || []).length;
+      counts.changelogRemoved = (payload.removed || []).length;
+    } else {
+      const n = countRows(payload);
+      if (n !== null) counts[key] = n;
+    }
   }
 
   const outFile = path.join(ARCHIVE_DIR, `${date}.json.gz`);
   const body = JSON.stringify({
     date,
     generatedAt: new Date().toISOString(),
-    note: 'jobs / internships 已从原站 v3 列式编码解码为明文行数组，可直接当 JSON 数据用；facets / dashboard 为原样快照。',
+    note: 'jobs / internships 已从原站 v3 列式编码解码为明文行数组，可直接当 JSON 数据用；facets / dashboard 为原样快照；changelog 为当日「相比上一次构建」的新增/移除明细。',
     counts,
     files,
   });
