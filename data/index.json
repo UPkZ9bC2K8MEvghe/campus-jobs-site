@@ -1,0 +1,132 @@
+{
+  "api": "v1",
+  "name": "校招信息查询 · 公开只读数据接口",
+  "site": "",
+  "asOf": "2026-11-29T00:59:43.387Z",
+  "counts": {
+    "jobs": 8241,
+    "internships": 1934,
+    "companies": 7648,
+    "companyNames": 9196,
+    "questions": 60,
+    "reviews": 12
+  },
+  "decoder": "/scripts/lib/rows-codec.mjs",
+  "fields": {
+    "id": "岗位唯一标识，与详情分片的 key 对应",
+    "company": "企业名称",
+    "positions": "岗位名称数组",
+    "cities": "工作城市数组",
+    "gradYears": "面向届次（数字年份）",
+    "gradUnlimited": "是否不限届",
+    "batches": "招聘批次（秋招 / 春招 / 实习等）",
+    "degree": "学历要求数组",
+    "deadline": "投递截止日期 YYYY-MM-DD，null 表示未标注",
+    "updatedAt": "该条记录在本站的更新时间",
+    "sourceUrl": "企业官方公告原始链接，用于核对与溯源",
+    "note": "公告正文摘要，超长内容已截断，完整内容见 sourceUrl"
+  },
+  "endpoints": [
+    {
+      "path": "/data/jobs.json",
+      "format": "rows-v2",
+      "rows": 8241,
+      "bytes": 2160394,
+      "title": "校招岗位列表",
+      "desc": "全部校招岗位，含公司、届次、批次、城市、学历、截止时间、投递地址。数据量大，建议配合详情分片使用。"
+    },
+    {
+      "path": "/data/internships.json",
+      "format": "rows-v2",
+      "rows": 1934,
+      "bytes": 466333,
+      "title": "实习岗位列表",
+      "desc": "全部实习岗位，字段与校招列表一致。"
+    },
+    {
+      "path": "/data/jobs-detail-{0..15}.json",
+      "format": "json",
+      "rows": 8241,
+      "bytes": 32381484,
+      "title": "校招岗位详情分片",
+      "desc": "按岗位 id 直接取值的 map，共 16 个分片。含公告链接、投递入口、专业要求与公告正文摘要。"
+    },
+    {
+      "path": "/data/internships-detail-{0..15}.json",
+      "format": "json",
+      "rows": 1934,
+      "bytes": 1180928,
+      "title": "实习岗位详情分片",
+      "desc": "结构同上，共 16 个分片。"
+    },
+    {
+      "path": "/data/facets.json",
+      "format": "json",
+      "rows": null,
+      "bytes": 42416,
+      "title": "筛选维度聚合",
+      "desc": "行业、城市、企业性质、学历、批次等维度的取值与计数，可用于自建筛选器或做分布分析。"
+    },
+    {
+      "path": "/data/dashboard.json",
+      "format": "json",
+      "rows": null,
+      "bytes": 6656,
+      "title": "站点统计快照",
+      "desc": "总量卡片、热门岗位关键词、城市分布、近期截止岗位。适合做概览类展示。"
+    },
+    {
+      "path": "/data/questions.json",
+      "format": "json",
+      "rows": 60,
+      "bytes": 83254,
+      "title": "面试题库",
+      "desc": "整理后的校招面试常见问题与参考答案。"
+    },
+    {
+      "path": "/data/reviews.json",
+      "format": "json",
+      "rows": 12,
+      "bytes": 11973,
+      "title": "面经分享",
+      "desc": "按企业归集的面经内容。"
+    },
+    {
+      "path": "/data/soe.json",
+      "format": "json",
+      "rows": null,
+      "bytes": 9525,
+      "title": "央国企招聘入口",
+      "desc": "央国企与事业单位官方招聘平台名录及链接。"
+    },
+    {
+      "path": "/data/ats-companies.json",
+      "format": "json",
+      "rows": null,
+      "bytes": 86070,
+      "title": "ATS 企业清单",
+      "desc": "已知使用第三方招聘系统（ATS）的企业，便于按系统类型做定向抓取。"
+    },
+    {
+      "path": "/data/changelog.json",
+      "format": "json",
+      "rows": null,
+      "bytes": 3691,
+      "title": "每日变更记录",
+      "desc": "相对上一日的岗位新增与移除，可用于增量同步而不是全量拉取。"
+    },
+    {
+      "path": "/data/fetch-health.json",
+      "format": "json",
+      "rows": null,
+      "bytes": 126301,
+      "title": "采集健康度",
+      "desc": "各来源最近一次抓取的状态与连续失败次数，便于判断某个来源是否停更。"
+    }
+  ],
+  "notes": [
+    "本站为纯静态只读接口，无需鉴权，不保证 SLA，请自行缓存并做失败重试。",
+    "默认只展示未截止岗位；如需全量历史，请结合 deadline 字段自行过滤。",
+    "数据整理自企业公开招聘公告，请以企业官网最新公告为准，并保留来源标注。"
+  ]
+}
