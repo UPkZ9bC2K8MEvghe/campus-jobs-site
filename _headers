@@ -7,6 +7,8 @@
 # 数据文件会随抓取更新，短缓存 + 后台校验，避免用户长期看到旧数据
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: ETag, Last-Modified, Content-Length
 
 # 静态资源文件名不带哈希，先给 7 天，配合 Service Worker 后台更新
 /assets/*
@@ -35,3 +37,15 @@
 # 访问量接口不缓存
 /api/*
   Cache-Control: no-store
+
+# 公开只读接口文档页：允许被外部引用，给 1 小时缓存
+/api
+  Cache-Control: public, max-age=3600
+
+/api.html
+  Cache-Control: public, max-age=3600
+
+# 对外共享的解码模块：api.html 的示例代码会从浏览器跨域 import
+/scripts/lib/*
+  Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
