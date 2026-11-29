@@ -50,8 +50,13 @@ async function size(name) {
 
 // ---------- 采集 ----------
 
-const jobs = decodeRows(await json('jobs.json'));
-const internships = decodeRows(await json('internships.json'));
+// 保留原始 payload：index.json 里的 format 字段要如实标注数据文件自报的编码版本。
+// 线上已切到 v3、本地仍是 v2，写死成 rows-v2 会让外部客户端按错版本理解数据。
+const jobsPayload = await json('jobs.json');
+const internshipsPayload = await json('internships.json');
+const jobs = decodeRows(jobsPayload);
+const internships = decodeRows(internshipsPayload);
+const rowsFormat = (payload) => `rows-v${payload?.v ?? 2}`;
 const dashboard = await json('dashboard.json');
 const changelog = await json('changelog.json');
 const questions = await json('questions.json');
@@ -89,15 +94,15 @@ const asOf = changelog.generatedAt || dashboard.generatedAt || null;
 
 // ---------- 端点清单 ----------
 
-// format: rows-v2 表示列式紧凑编码，必须用 /scripts/lib/rows-codec.mjs 解码；
-//         json 表示可直接消费的普通 JSON。
+// format: rows-vN 表示列式紧凑编码（N 为数据文件自报的版本，目前是 v2 或 v3），
+//         必须用 /scripts/lib/rows-codec.mjs 解码；json 表示可直接消费的普通 JSON。
 const endpoints = [
   {
-    path: '/data/jobs.json', format: 'rows-v2', rows: jobs.length, bytes: await size('jobs.json'),
+    path: '/data/jobs.json', format: rowsFormat(jobsPayload), rows: jobs.length, bytes: await size('jobs.json'),
     title: '校招岗位列表', desc: '全部校招岗位，含公司、届次、批次、城市、学历、截止时间、投递地址。数据量大，建议配合详情分片使用。',
   },
   {
-    path: '/data/internships.json', format: 'rows-v2', rows: internships.length, bytes: await size('internships.json'),
+    path: '/data/internships.json', format: rowsFormat(internshipsPayload), rows: internships.length, bytes: await size('internships.json'),
     title: '实习岗位列表', desc: '全部实习岗位，字段与校招列表一致。',
   },
   {
@@ -213,7 +218,7 @@ const endpointRows = endpoints
     (e) => `      <tr>
         <td><code>${esc(e.path)}</code></td>
         <td>${esc(e.title)}</td>
-        <td>${e.format === 'rows-v2' ? '<span class="tag tag-warn">rows-v2</span>' : '<span class="tag">json</span>'}</td>
+        <td>${e.format.startsWith('rows-') ? `<span class="tag tag-warn">${e.format}</span>` : '<span class="tag">json</span>'}</td>
         <td class="num">${e.rows ? e.rows.toLocaleString('zh-CN') : '—'}</td>
         <td class="num">${kb(e.bytes)}</td>
         <td>${esc(e.desc)}</td>
@@ -317,7 +322,7 @@ const html = `<!DOCTYPE html>
   <h2>快速开始</h2>
   <p>先拉接口清单，拿到当前端点、行数与数据时间，再决定要拉哪些文件：</p>
 <pre><code>curl -s ${SITE}/data/index.json</code></pre>
-  <p>列表类数据是<b>列式紧凑编码</b>（<code>rows-v2</code>），体积比普通 JSON 小一半以上，但需要解码器才能还原成对象数组：</p>
+  <p>列表类数据是<b>列式紧凑编码</b>（<code>rows-v2</code> 或 <code>rows-v3</code>，以 <code>index.json</code> 里的 <code>format</code> 为准），体积比普通 JSON 小一半以上，但需要解码器才能还原成对象数组。解码器同时支持两个版本，调用方式相同：</p>
 <pre><code>import { decodeRows } from '${SITE}/scripts/lib/rows-codec.mjs';
 
 const payload = await (await fetch('${SITE}/data/jobs.json')).json();
@@ -339,7 +344,7 @@ ${endpointRows}
       </tbody>
     </table>
   </div>
-  <p style="font-size:12.5px;color:var(--muted);margin-top:10px">体积为未压缩原始大小；实际传输经 CDN 压缩后约为其 1/4 ~ 1/3。<code>rows-v2</code> 端点必须用上文的解码器，否则拿到的是列索引而非字段值。</p>
+  <p style="font-size:12.5px;color:var(--muted);margin-top:10px">体积为未压缩原始大小；实际传输经 CDN 压缩后约为其 1/4 ~ 1/3。<code>rows-vN</code> 端点必须用上文的解码器，否则拿到的是列索引而非字段值。</p>
 
   <h2>岗位字段说明</h2>
   <div class="table-scroll">
