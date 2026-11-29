@@ -125,6 +125,13 @@ jobs:
       - name: 构建站点
         run: npm run build
 
+      # npm run build 末尾已包含 archive-daily（每日全量快照 gzip 到 data/archive/）；
+      # 这里把超出保留期的旧快照传到 GitHub Release 长期保存，成功后才从仓库删掉，防止仓库体积持续膨胀
+      - name: 归档超期快照到 Release
+        run: node scripts/archive-to-release.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: 提交并推送数据
         run: |
           git config user.name "github-actions[bot]"

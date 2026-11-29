@@ -1484,3 +1484,20 @@ a.soe-card:hover {
 .visit-counter b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .visit-counter .visit-today { margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--line); }
 @media (max-width: 720px) { .visit-counter .visit-today { display: none; } }
+
+/* 详情抽屉：春秋招时间规律 + 历年校招时间 */
+.season-list { display: flex; flex-direction: column; gap: 6px; }
+.season-row { display: flex; gap: 8px; font-size: 13px; color: var(--ink-2); align-items: baseline; }
+.season-label { flex: none; min-width: 36px; font-weight: 600; color: var(--ink); }
+.season-tip { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* 历年校招时间：按届次列出各批次启动日期 */
+.season-history { display: flex; flex-direction: column; gap: 8px; }
+.season-year { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.season-year-label { flex: none; min-width: 48px; font-weight: 600; color: var(--ink); font-size: 13px; }
+.season-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.season-chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: 12px; color: var(--ink-2); background: #fff; }
+.season-chip b { font-weight: 600; color: var(--ink); }
+/* 批量登记日：整批企业同一天，只保留月份，虚线 + 浅色区分，不误导成精确启动日 */
+.season-chip.bulk { border-style: dashed; color: var(--muted); background: transparent; }
+.season-chip.bulk b { color: var(--muted); font-weight: 500; }

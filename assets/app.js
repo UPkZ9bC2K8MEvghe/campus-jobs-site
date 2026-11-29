@@ -684,6 +684,20 @@
     throw lastErr;
   }
 
+  // 专供本站自有数据（season-history / season-timeline）：镜像站同步有延迟，
+  // 走 CDN 会先吃两跳 404 再回退，直接同源一次到位
+  async function loadLocalJSON(name, timeout = 15000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const res = await fetch(`data/${name}`, { signal: controller.signal });
+      if (!res.ok) throw new Error(`${name} 加载失败: ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function loadFacets() {
     if (cache.facets) return cache.facets;
     cache.facets = await loadJSON('facets.json');
@@ -1276,6 +1290,71 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  /* 历年校招时间：scripts/fetch-season-history.mjs 抓自按届维护的社区校招汇总仓库，
+   * 给出同一家企业 2024/2025/2026 届各批次的真实启动日期，能看出「往年几月开秋招」。
+   * bulk=true 的是维护者批量登记日（几十家共用同一天），只展示到月份，不假装是精确启动日。 */
+  const SH_ORDER = ['提前批', '秋招', '春招', '暑期实习', '日常实习', '寒假实习', '实习'];
+
+  function seasonHistoryFor(company) {
+    const table = cache.seasonHistory?.companies;
+    const key = companyKey(company || '');
+    if (!table || !key) return null;
+    if (table[company]) return table[company];
+    let hit = Object.keys(table).find((name) => companyKey(name) === key);
+    // 岗位上的公司名常带业务后缀（「字节跳动 Data」），退一步做前缀包含匹配
+    if (!hit) {
+      hit = Object.keys(table).find((name) => {
+        const k = companyKey(name);
+        return k.length >= 2 && (key.startsWith(k) || k.startsWith(key));
+      });
+    }
+    return hit ? table[hit] : null;
+  }
+
+  function seasonHistoryHtml(company) {
+    const list = seasonHistoryFor(company);
+    if (!list?.length) return '';
+    const years = [...new Set(list.map((x) => x.gradYear))].sort((a, b) => b - a);
+    const rows = years.map((y) => {
+      const items = list.filter((x) => x.gradYear === y)
+        .sort((a, b) => ((SH_ORDER.indexOf(a.batch) + 1) || 99) - ((SH_ORDER.indexOf(b.batch) + 1) || 99));
+      const chips = items.map((t) => {
+        const [, m, d] = t.date.split('-');
+        const when = t.bulk ? `${Number(m)} 月` : `${Number(m)}-${Number(d)}`;
+        const title = t.bulk ? ` title="该日期有 ${t.shared} 家企业共用，属批量登记日，仅月份可信"` : '';
+        return `<span class="season-chip${t.bulk ? ' bulk' : ''}"${title}><b>${esc(t.batch)}</b>${esc(when)}</span>`;
+      }).join('');
+      return `<div class="season-year"><span class="season-year-label">${y} 届</span><span class="season-chips">${chips}</span></div>`;
+    }).join('');
+    const span = years.length > 1 ? `${years[years.length - 1]}–${years[0]} 届` : `${years[0]} 届`;
+    return `<section class="detail-section"><h3>历年校招时间<span class="section-source">来源：社区校招汇总仓库 · ${esc(span)}</span></h3>
+        <div class="season-history">${rows}</div>
+        <p class="season-tip">可按往届时间推断今年节奏（秋招多在 7–8 月开、春招多在 2–3 月开）。浅色日期为维护者批量登记日，仅月份可信；以企业官方公告为准。</p></section>`;
+  }
+
+  /* 校招日程：scripts/fetch-season-timeline.mjs 抓自牛客的一手网申起止日期，能直接判断「现在还能不能投」。 */
+  function seasonTimelineFor(company) {
+    const table = cache.seasonTimeline?.companies;
+    const key = companyKey(company || '');
+    if (!table || !key) return null;
+    if (table[company]) return table[company];
+    const hit = Object.keys(table).find((name) => companyKey(name) === key);
+    return hit ? table[hit] : null;
+  }
+
+  function seasonTimelineHtml(company) {
+    const list = seasonTimelineFor(company);
+    if (!list?.length) return '';
+    const rows = list.map((t) => {
+      const span = t.start || t.end ? `${t.start || '?'} ~ ${t.end || '?'}` : '待公告';
+      const extra = t.supplementStart ? `（补录 ${t.supplementStart} 起）` : '';
+      return `<div class="season-row"><span class="season-label">${esc(t.batchName || '')}</span><span>${esc(span)}${esc(extra)}</span></div>`;
+    }).join('');
+    return `<section class="detail-section"><h3>校招日程<span class="section-source">来源：牛客校招日程 · 官方公告网申起止</span></h3>
+        <div class="season-list">${rows}</div>
+        <p class="season-tip">为该企业公告中写明的网申起止日期，可直接判断当前是否还能投递；以企业官方公告为准。</p></section>`;
+  }
+
   function renderDrawerBody(r, tab) {
     const meta = deadlineMeta(r);
     const years = r.gradUnlimited ? ['不限届', ...r.gradYears.map((y) => `${y}届`)] : r.gradYears.map((y) => `${y}届`);
@@ -1305,6 +1384,7 @@
     el.drawerBody.innerHTML = `
       ${appStatusSectionHtml(r)}
       <section class="detail-section"><h3>投递入口</h3>${links.length || icsBtn ? `${links.join('')}${icsBtn}` : '<span style="color:#7a8293;font-size:13px">公告未提供直接链接</span>'}</section>
+      <div id="seasonSlot"></div>
       <section class="detail-section"><h3>基本信息</h3><dl class="detail-rows">
         ${row('企业性质', esc(r.ownership))}
         ${row('行业分类', tags(r.industries || []))}
@@ -2091,9 +2171,14 @@
       loadJSON('questions.json').then((d) => { cache.questions = d; }).catch(() => {}),
       loadJSON('reviews.json').then((d) => { cache.reviews = d; }).catch(() => {}),
       cache.companyQuestions ? Promise.resolve() : loadJSON('company-questions.json').then((d) => { cache.companyQuestions = d; }).catch(() => {}),
+      loadLocalJSON('season-history.json').then((d) => { cache.seasonHistory = d; }).catch(() => {}),
+      loadLocalJSON('season-timeline.json').then((d) => { cache.seasonTimeline = d; }).catch(() => {}),
     ]);
     // 异步返回时若用户已切换到其它岗位，则放弃追加，避免内容串抽屉
     if (!ui.current || ui.current.id !== r.id) return;
+    // 历年校招时间 + 当前批次校招日程：填到「投递入口」下的预留位，不沉到抽屉最底部
+    const seasonSlot = $('seasonSlot');
+    if (seasonSlot) seasonSlot.innerHTML = seasonHistoryHtml(r.company) + seasonTimelineHtml(r.company);
     const all = allRows();
 
     // F4 同企业其他岗位

@@ -10,6 +10,7 @@ const SHARDS = 16;
 const FILES = [
   'jobs.json', 'internships.json', 'jobs-search.json', 'internships-search.json', 'facets.json', 'dashboard.json', 'soe.json',
   'changelog.json', 'docs.json', 'questions.json', 'reviews.json', 'external-hot.json',
+  'season-history.json', 'season-timeline.json',
   ...Array.from({ length: SHARDS }, (_, i) => `jobs-detail-${i}.json`),
   ...Array.from({ length: SHARDS }, (_, i) => `internships-detail-${i}.json`),
 ];
