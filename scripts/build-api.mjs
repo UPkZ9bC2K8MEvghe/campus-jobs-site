@@ -31,6 +31,13 @@ const DIST = path.join(ROOT, 'dist');
 // 绑定自定义域名后在环境变量里设 SITE_URL 即可覆盖。
 const SITE = siteUrl() || String(process.env.CF_PAGES_URL || '').replace(/\/+$/, '');
 
+/**
+ * 把 UTC 时间戳换算成北京时间的 YYYY-MM-DD，与 export-data / archive-daily / build-batch-history
+ * 里的 beijingDate 保持同一口径。CI runner 时区是 UTC，直接截取 ISO 前 10 位会按 UTC 记日，
+ * 于是北京时间早上跑完的批次会被写成前一天。
+ */
+const beijingDate = (value) => new Date(new Date(value).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+
 const buffers = new Map();
 /** 读 data/ 下的文件，缓存原始字节（后面要报体积，避免重复 IO） */
 async function raw(name) {
@@ -230,7 +237,10 @@ const fieldRows = Object.entries(index.fields)
   .map(([k, v]) => `        <tr><td><code>${esc(k)}</code></td><td>${esc(v)}</td></tr>`)
   .join('\n');
 
-const dateText = asOf ? String(asOf).slice(0, 10) : '未知';
+// asOf 是 UTC 的 ISO 时间戳（机器可读，保持原样），展示层换成北京时间的日期：
+// 例如 2026-11-30 07:34 CST 生成的数据，asOf 是 2026-11-29T23:34Z，
+// 直接截前 10 位会让接口文档页写成「数据截至 2026-11-29」，看起来像停更了一天。
+const dateText = asOf ? beijingDate(asOf) : '未知';
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
