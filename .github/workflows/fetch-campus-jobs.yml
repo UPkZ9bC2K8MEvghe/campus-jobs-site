@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   # 当日去重：兜底 cron 触发时，若北京时间当天已经产过一次"每日更新"数据提交就直接跳过，
-  # 避免重复抓取（单次约 60~150 分钟 runner 时长）与重复部署。手动 dispatch 永远照跑。
+  # 避免重复抓取（实测单次约 14 分钟计费时长：guard 1 + 5 分片各 2 + deploy 3）与重复部署。手动 dispatch 永远照跑。
   guard:
     if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs'
     runs-on: ubuntu-latest
