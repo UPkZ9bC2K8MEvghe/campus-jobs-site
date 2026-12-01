@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sendAlert } from './lib/alert.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
@@ -1651,23 +1652,7 @@ async function run() {
   console.log('健康报告：data/fetch-health.json');
 }
 
-// 可选：配置 FETCH_ALERT_WEBHOOK（飞书/企微机器人地址）后有告警时推送
-async function sendAlert(warnings, total) {
-  const url = process.env.FETCH_ALERT_WEBHOOK;
-  if (!url) return;
-  const text = `【校招数据抓取告警】\n${warnings.join('\n')}\n本次补充岗位 ${total} 条`;
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ msg_type: 'text', content: { text } }),
-      signal: AbortSignal.timeout(10000),
-    });
-    console.log(res.ok ? '已推送 webhook 告警' : `webhook 告警失败：HTTP ${res.status}`);
-  } catch (e) {
-    console.log(`webhook 告警失败：${e.message}`);
-  }
-}
+// 告警推送见 scripts/lib/alert.mjs：按 webhook 域名自动适配飞书 / 企微 / 钉钉 / Slack
 
 run().catch((e) => {
   console.error('抓取失败:', e);
