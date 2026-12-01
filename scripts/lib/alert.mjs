@@ -38,15 +38,13 @@ function bizCode(payload) {
 }
 
 /**
- * 推送抓取告警。未配置 FETCH_ALERT_WEBHOOK 时直接跳过，不影响主流程。
- * @param {string[]} warnings 需要关注的问题列表
- * @param {number} total 本轮新增/补充的岗位数
+ * 发送任意文本告警。未配置 FETCH_ALERT_WEBHOOK 时直接跳过，不影响主流程。
+ * @param {string} text 消息正文（机器人关键词也必须出现在这里）
  * @returns {Promise<boolean>} 是否确认送达
  */
-export async function sendAlert(warnings, total) {
+export async function sendAlertText(text) {
   const url = process.env.FETCH_ALERT_WEBHOOK;
   if (!url) return false;
-  const text = `【校招数据抓取告警】\n${warnings.join('\n')}\n本次补充岗位 ${total} 条`;
   try {
     const res = await fetch(url, {
       method: 'POST',
@@ -71,4 +69,9 @@ export async function sendAlert(warnings, total) {
     console.log(`webhook 告警失败：${e.message}`);
     return false;
   }
+}
+
+/** 抓取告警的固定格式：异常源列表 + 本轮补充岗位数。merge-shards 用这个。 */
+export async function sendAlert(warnings, total) {
+  return sendAlertText(`【校招数据抓取告警】\n${warnings.join('\n')}\n本次补充岗位 ${total} 条`);
 }

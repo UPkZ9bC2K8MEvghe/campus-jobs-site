@@ -48,6 +48,16 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # 任何 job 中途失败，后续步骤（含 merge-shards 的告警）就都不会执行，
+      # 所以每个 job 末尾兜一条失败告警；continue-on-error 保证它本身不改变 job 结论
+      - name: 失败告警
+        if: failure()
+        continue-on-error: true
+        env:
+          FETCH_ALERT_WEBHOOK: ${{ secrets.FETCH_ALERT_WEBHOOK }}
+          ALERT_STAGE: 当日去重检查
+        run: node scripts/notify-failure.mjs
+
   # 5 个分片并行抓取：每个 runner 独立起浏览器，墙钟约降为单机 1/5
   fetch:
     # 公开镜像仓库只发布静态站点，不重复执行抓取（抓取与 Cloudflare 部署仅在私有仓库运行）
@@ -98,6 +108,17 @@ jobs:
             data/fetch-health.shard-*.json
           if-no-files-found: error
           retention-days: 1
+
+      # 分片失败不影响其它分片（fail-fast: false），但整轮会因为 needs 失败而不进 deploy，
+      # 所以这里要把「哪个分片挂了」直接推到告警群
+      - name: 失败告警
+        if: failure()
+        continue-on-error: true
+        env:
+          FETCH_ALERT_WEBHOOK: ${{ secrets.FETCH_ALERT_WEBHOOK }}
+          ALERT_STAGE: 抓取分片
+          ALERT_SHARD: ${{ matrix.shard }}
+        run: node scripts/notify-failure.mjs
 
   # 汇总：合并分片 → 同步飞书表格/文档 → 校验 → 构建 → 部署 → 回写
   deploy:
@@ -209,3 +230,13 @@ jobs:
         run: |
           echo "::error::镜像仓库推送失败；正式站部署已继续，但本次流水线判定为失败"
           exit 1
+
+      # 兜底：deploy 里任何一步失败（npm ci、构建、提交推送、Cloudflare 部署……）
+      # 都走不到合并阶段的告警，由这里补一条，避免「站点没更新但群里安静」
+      - name: 失败告警
+        if: failure()
+        continue-on-error: true
+        env:
+          FETCH_ALERT_WEBHOOK: ${{ secrets.FETCH_ALERT_WEBHOOK }}
+          ALERT_STAGE: 汇总与部署
+        run: node scripts/notify-failure.mjs

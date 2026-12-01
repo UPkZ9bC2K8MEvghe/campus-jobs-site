@@ -1,0 +1,63 @@
+name: 数据新鲜度看门狗
+
+# 为什么单独一个 workflow：schedule 被调度器丢单时不会留下任何 run 记录，
+# 主流程里的失败告警也就不会触发，站点会静默停更（2026-11-25、2026-11-30 各丢过一整天）。
+# 这里不看「几点跑」，只看「数据还新鲜吗」：线上 index.json 的 asOf 超过阈值就补跑一次。
+#
+# 补跑用内置 GITHUB_TOKEN 触发 workflow_dispatch。这是 GitHub 文档明确的两个例外之一：
+# 「With the exception of workflow_dispatch and repository_dispatch, other GITHUB_TOKEN-triggered
+# events do not create workflow runs at all.」所以不需要额外的 PAT。
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # 每 3 小时；主流程的两条 cron 是 18:00 / 22:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  actions: write # 触发 workflow_dispatch 需要
+  contents: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 判断数据是否过期
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 正常批次在北京时间早上 7~10 点落盘，30 小时足够宽；
+          # 最近 60 分钟内已跑过就等它，避免和正在跑的流水线撞车
+          MAX_AGE_HOURS: '30'
+          MIN_GAP_MINUTES: '60'
+        run: node scripts/check-freshness.mjs
+
+      - name: 补跑主流水线
+        if: steps.check.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/resp.txt -w '%{http_code}' -X POST \
+            -H "Authorization: token $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "${{ github.api_url }}/repos/${{ github.repository }}/actions/workflows/fetch-campus-jobs.yml/dispatches" \
+            -d '{"ref":"master"}')
+          if [ "$code" != "204" ]; then
+            echo "::error::补跑请求失败 HTTP $code"
+            cat /tmp/resp.txt || true
+            exit 1
+          fi
+          echo "已请求补跑主流水线"
