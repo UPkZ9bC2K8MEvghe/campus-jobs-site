@@ -2,8 +2,12 @@ name: 每日更新并部署
 
 on:
   schedule:
-    # 每天 02:00（北京时间 = UTC 前一天 18:00）跑一次
+    # 主跑：每天 18:00 UTC（北京时间次日 02:00）
+    # 兜底：每天 22:00 UTC（北京时间次日 06:00）
+    # GitHub 免费账号的计划任务实测会延迟 5~8 小时、偶发整日丢单（2026-11-25、2026-11-30 都丢过），
+    # 排两个时间点让当天还有第二次机会；同一天是否重复抓取交给下面的 guard job 判断。
     - cron: '0 18 * * *'
+    - cron: '0 22 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -14,10 +18,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 当日去重：兜底 cron 触发时，若北京时间当天已经产过一次"每日更新"数据提交就直接跳过，
+  # 避免重复抓取（单次约 60~150 分钟 runner 时长）与重复部署。手动 dispatch 永远照跑。
+  guard:
+    if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+
+      - id: check
+        name: 检查北京时间当天是否已有数据提交
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "手动触发，照常执行"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Shanghai date +%F)
+          if [ -n "$(git log --since="${today}T00:00:00+08:00" --format=%s --grep="^chore(data): 每日更新 ${today}")" ]; then
+            echo "北京时间 ${today} 已有数据提交，跳过本次重复抓取"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "北京时间 ${today} 尚无数据提交，正常抓取"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   # 5 个分片并行抓取：每个 runner 独立起浏览器，墙钟约降为单机 1/5
   fetch:
     # 公开镜像仓库只发布静态站点，不重复执行抓取（抓取与 Cloudflare 部署仅在私有仓库运行）
-    if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs'
+    needs: guard
+    if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs' && needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -66,8 +101,8 @@ jobs:
 
   # 汇总：合并分片 → 同步飞书表格/文档 → 校验 → 构建 → 部署 → 回写
   deploy:
-    needs: fetch
-    if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs'
+    needs: [guard, fetch]
+    if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs' && needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -141,7 +176,9 @@ jobs:
             echo "没有数据变化，跳过部署"
             echo "SKIP_DEPLOY=true" >> $GITHUB_ENV
           else
-            git commit -m "chore(data): 每日更新 $(date -u +%Y-%m-%d)"
+            # 日期按北京时间取：任务实际在北京时间早上跑完，用 UTC 会把它记成前一天，
+            # 站点与提交记录看起来「停更一天」（2026-11-30 07:34 的批次被写成 2026-11-29）
+            git commit -m "chore(data): 每日更新 $(TZ=Asia/Shanghai date +%F)"
             git push
             echo "SKIP_DEPLOY=false" >> $GITHUB_ENV
           fi
