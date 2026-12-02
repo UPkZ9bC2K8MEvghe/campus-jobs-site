@@ -10,7 +10,9 @@ name: 数据新鲜度看门狗
 
 on:
   schedule:
-    - cron: '0 */3 * * *' # 每 3 小时；主流程的两条 cron 是 18:00 / 22:00 UTC
+    # 每 2 小时。这类 cron 的派发率实测只有三四成（2026-12-01 03:37 上线后 28 小时只被派发 1 次），
+    # 加密频次才能把「整天没人检查」压下去；单次运行约 1 分钟计费。
+    - cron: '0 */2 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -37,9 +39,10 @@ jobs:
         id: check
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 正常批次在北京时间早上 7~10 点落盘，30 小时足够宽；
-          # 最近 60 分钟内已跑过就等它，避免和正在跑的流水线撞车
-          MAX_AGE_HOURS: '30'
+          # 主判据：北京 12 点后线上仍不是「今天」的批次就补跑（正常批次早上 7~10 点落盘，
+          # 给两条 cron 的延迟留余量）；26 小时是兜底线；60 分钟内跑过就等它
+          MAX_AGE_HOURS: '26'
+          MIN_HOUR_BJ: '12'
           MIN_GAP_MINUTES: '60'
         run: node scripts/check-freshness.mjs
 
