@@ -1,5 +1,5 @@
 /* 校招信息查询站 Service Worker：应用外壳缓存 + 数据网络优先 */
-const VERSION = 'v49';
+const VERSION = 'v50';
 const SHELL = `campus-jobs-shell-${VERSION}`;
 const DATA = `campus-jobs-data-${VERSION}`;
 const SHELL_FILES = [
@@ -10,7 +10,12 @@ const SHELL_FILES = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((cache) => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting())
+    caches.open(SHELL)
+      // 逐个 add 而不是 addAll：addAll 是原子的，只要有一个路径 404
+      //（例如某次部署里暂时缺 tools/），整个 install 就会失败，老 SW 于是
+      // 永远不更新，用户长期停留在旧的工具页上，表现就是「工具箱打不开」。
+      .then((cache) => Promise.allSettled(SHELL_FILES.map((f) => cache.add(f))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -30,7 +35,9 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return; // 接口不缓存
 
   if (req.mode === 'navigate') {
-    event.respondWith(networkFirst(req, SHELL, './index.html'));
+    // 回退必须按路径走：以前统一回退 ./index.html，网络一慢，访问 /tools/career/
+    // 就会被渲染成首页 HTML —— 地址是工具箱、内容却是别的页面。
+    event.respondWith(networkFirst(req, SHELL, navFallback(url.pathname)));
   } else if (url.pathname.includes('/data/')) {
     event.respondWith(networkFirst(req, DATA));
   } else if (url.pathname.includes('/assets/')) {
@@ -42,6 +49,12 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
+function navFallback(pathname) {
+  if (pathname.startsWith('/tools/career')) return './tools/career/';
+  if (pathname.startsWith('/tools/ai')) return './tools/ai/';
+  return './index.html';
+}
+
 async function networkFirst(req, cacheName, fallback) {
   try {
     const res = await fetch(req);
@@ -51,7 +64,8 @@ async function networkFirst(req, cacheName, fallback) {
     }
     return res;
   } catch {
-    const cached = await caches.match(req);
+    // ignoreSearch：导航地址常带 ?q= / ?tool= 之类参数，忽略参数才能命中预缓存的外壳
+    const cached = await caches.match(req, { ignoreSearch: true });
     if (cached) return cached;
     if (fallback) {
       const shell = await caches.match(fallback);
