@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-06T23:48:30.917Z",
-  "durationMs": 90542,
-  "total": 25947,
+  "generatedAt": "2026-12-07T18:20:03.306Z",
+  "durationMs": 113855,
+  "total": 25884,
   "warnings": [
-    "申微智创: error（19 条，北森来源 beisen-swzc 超过 90 秒预算）",
-    "震坤行: stale（4 条）"
+    "国轩高科: error（596 条，北森来源 beisen-gotion 超过 90 秒预算）",
+    "奥克斯集团: stale（24 条）",
+    "锐明技术: stale（7 条）",
+    "春风动力: stale（1 条）",
+    "上海银行: stale（53 条）",
+    "兆易创新: stale（7 条）",
+    "广东华兴银行: stale（13 条）",
+    "上海曼伦: stale（7 条）"
   ],
   "history": [
-    {
-      "generatedAt": "2026-11-29T03:07:57.879Z",
-      "total": 26349,
-      "warnings": 2,
-      "failed": 3
-    },
     {
       "generatedAt": "2026-11-29T04:09:29.054Z",
       "total": 26388,
@@ -90,6 +90,12 @@
       "total": 25947,
       "warnings": 2,
       "failed": 3
+    },
+    {
+      "generatedAt": "2026-12-07T18:20:03.306Z",
+      "total": 25884,
+      "warnings": 8,
+      "failed": 9
     }
   ],
   "sources": [
@@ -103,9 +109,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 1906,
+      "durationMs": 1791,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -118,9 +124,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 10966,
+      "durationMs": 10777,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -130,12 +136,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 40,
-      "freshCount": 40,
+      "count": 50,
+      "freshCount": 50,
       "attempts": 1,
-      "durationMs": 10613,
+      "durationMs": 10869,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -143,14 +149,14 @@
       "company": "京东",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 50,
-      "freshCount": 50,
+      "status": "ok",
+      "unchanged": false,
+      "count": 40,
+      "freshCount": 40,
       "attempts": 1,
-      "durationMs": 9815,
+      "durationMs": 9410,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -163,9 +169,9 @@
       "count": 50,
       "freshCount": 50,
       "attempts": 1,
-      "durationMs": 14196,
+      "durationMs": 11146,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -178,9 +184,9 @@
       "count": 78,
       "freshCount": 78,
       "attempts": 1,
-      "durationMs": 5749,
+      "durationMs": 5664,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -193,9 +199,9 @@
       "count": 127,
       "freshCount": 127,
       "attempts": 1,
-      "durationMs": 3032,
+      "durationMs": 7158,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -208,10 +214,10 @@
       "count": 0,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 2214,
-      "consecutiveFailures": 49,
+      "durationMs": 4700,
+      "consecutiveFailures": 50,
       "lastSuccessAt": null,
-      "lastFailureAt": "2026-12-06T23:47:13.251Z"
+      "lastFailureAt": "2026-12-07T18:19:24.871Z"
     },
     {
       "key": "ctrip",
@@ -223,9 +229,9 @@
       "count": 43,
       "freshCount": 43,
       "attempts": 1,
-      "durationMs": 2411,
+      "durationMs": 2543,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -238,9 +244,9 @@
       "count": 669,
       "freshCount": 669,
       "attempts": 1,
-      "durationMs": 26484,
+      "durationMs": 32401,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -253,9 +259,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 1588,
+      "durationMs": 1513,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -265,12 +271,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 47,
-      "freshCount": 47,
+      "count": 55,
+      "freshCount": 55,
       "attempts": 1,
-      "durationMs": 29091,
+      "durationMs": 36940,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-12-05T23:39:14.437Z"
     },
     {
@@ -283,9 +289,9 @@
       "count": 192,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 32484,
+      "durationMs": 34491,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-11-25T01:37:16.136Z"
     },
     {
@@ -298,9 +304,9 @@
       "count": 381,
       "freshCount": 381,
       "attempts": 1,
-      "durationMs": 21119,
+      "durationMs": 18530,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-29T01:12:30.270Z"
     },
     {
@@ -313,9 +319,9 @@
       "count": 27,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12011,
+      "durationMs": 31703,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -328,9 +334,9 @@
       "count": 35,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 13113,
+      "durationMs": 11904,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -343,9 +349,9 @@
       "count": 19,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 13357,
+      "durationMs": 9087,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -358,9 +364,9 @@
       "count": 8,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11446,
+      "durationMs": 9418,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -373,9 +379,9 @@
       "count": 43,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11923,
+      "durationMs": 33052,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -388,9 +394,9 @@
       "count": 66,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 16217,
+      "durationMs": 35495,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -398,14 +404,14 @@
       "company": "奇瑞汽车",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 2209,
       "freshCount": 2209,
       "attempts": 1,
-      "durationMs": 26048,
+      "durationMs": 18099,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-12-02T17:20:43.335Z"
     },
     {
@@ -418,9 +424,9 @@
       "count": 47,
       "freshCount": 47,
       "attempts": 1,
-      "durationMs": 4065,
+      "durationMs": 6226,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -430,12 +436,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 22,
-      "freshCount": 22,
-      "attempts": 2,
-      "durationMs": 68959,
+      "count": 23,
+      "freshCount": 23,
+      "attempts": 1,
+      "durationMs": 17485,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-24T10:34:12.847Z"
     },
     {
@@ -448,9 +454,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 1948,
+      "durationMs": 7359,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -460,12 +466,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 10,
-      "freshCount": 10,
+      "count": 7,
+      "freshCount": 7,
       "attempts": 1,
-      "durationMs": 2248,
+      "durationMs": 2032,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -478,9 +484,9 @@
       "count": 33,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 15406,
+      "durationMs": 36305,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -493,9 +499,9 @@
       "count": 28,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 13646,
+      "durationMs": 10475,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -508,9 +514,9 @@
       "count": 20,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 14133,
+      "durationMs": 36715,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -523,9 +529,9 @@
       "count": 14,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12136,
+      "durationMs": 8288,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -533,14 +539,14 @@
       "company": "经纬恒润",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 402,
-      "freshCount": 402,
+      "status": "ok",
+      "unchanged": false,
+      "count": 403,
+      "freshCount": 403,
       "attempts": 1,
-      "durationMs": 22731,
+      "durationMs": 50480,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-12-02T07:51:23.779Z"
     },
     {
@@ -553,9 +559,9 @@
       "count": 18,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12452,
+      "durationMs": 12075,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -568,9 +574,9 @@
       "count": 116,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 20086,
+      "durationMs": 26361,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -583,9 +589,9 @@
       "count": 51,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 14676,
+      "durationMs": 8977,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -598,9 +604,9 @@
       "count": 152,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 28020,
+      "durationMs": 24025,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-22T04:21:04.501Z"
     },
     {
@@ -608,14 +614,14 @@
       "company": "巨一科技",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 57,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 58,
+      "freshCount": 58,
       "attempts": 1,
-      "durationMs": 14530,
+      "durationMs": 26458,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-11-23T07:09:23.645Z"
     },
     {
@@ -628,9 +634,9 @@
       "count": 19,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11905,
+      "durationMs": 12605,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -640,12 +646,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 110,
-      "freshCount": 110,
+      "count": 111,
+      "freshCount": 111,
       "attempts": 1,
-      "durationMs": 5252,
+      "durationMs": 6817,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -657,10 +663,10 @@
       "unchanged": false,
       "count": 966,
       "freshCount": 966,
-      "attempts": 1,
-      "durationMs": 16441,
+      "attempts": 2,
+      "durationMs": 39089,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -670,12 +676,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 227,
-      "freshCount": 227,
+      "count": 228,
+      "freshCount": 228,
       "attempts": 1,
-      "durationMs": 21550,
+      "durationMs": 7172,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -685,12 +691,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 65,
-      "freshCount": 65,
+      "count": 63,
+      "freshCount": 63,
       "attempts": 1,
-      "durationMs": 12440,
+      "durationMs": 2056,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-25T00:43:59.813Z"
     },
     {
@@ -700,12 +706,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 152,
-      "freshCount": 152,
+      "count": 154,
+      "freshCount": 154,
       "attempts": 1,
-      "durationMs": 7182,
+      "durationMs": 7494,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -717,10 +723,10 @@
       "unchanged": true,
       "count": 28,
       "freshCount": 28,
-      "attempts": 1,
-      "durationMs": 5513,
+      "attempts": 2,
+      "durationMs": 6932,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -733,9 +739,9 @@
       "count": 27,
       "freshCount": 27,
       "attempts": 1,
-      "durationMs": 2528,
+      "durationMs": 6759,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -743,14 +749,14 @@
       "company": "星宸科技",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 32,
       "freshCount": 32,
       "attempts": 1,
-      "durationMs": 5806,
+      "durationMs": 17441,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -763,9 +769,9 @@
       "count": 78,
       "freshCount": 78,
       "attempts": 1,
-      "durationMs": 17661,
+      "durationMs": 5049,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -778,9 +784,9 @@
       "count": 65,
       "freshCount": 65,
       "attempts": 1,
-      "durationMs": 7177,
+      "durationMs": 6830,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -793,9 +799,9 @@
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 15675,
+      "durationMs": 4377,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -807,10 +813,10 @@
       "unchanged": false,
       "count": 59,
       "freshCount": 59,
-      "attempts": 2,
-      "durationMs": 22306,
+      "attempts": 1,
+      "durationMs": 5656,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-12-05T00:25:27.819Z"
     },
     {
@@ -823,9 +829,9 @@
       "count": 127,
       "freshCount": 127,
       "attempts": 1,
-      "durationMs": 6049,
+      "durationMs": 7737,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -837,10 +843,10 @@
       "unchanged": false,
       "count": 121,
       "freshCount": 121,
-      "attempts": 2,
-      "durationMs": 10366,
+      "attempts": 1,
+      "durationMs": 7011,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -848,14 +854,14 @@
       "company": "贝壳找房",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 37,
       "freshCount": 37,
       "attempts": 1,
-      "durationMs": 4058,
+      "durationMs": 7693,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -867,10 +873,10 @@
       "unchanged": false,
       "count": 32,
       "freshCount": 32,
-      "attempts": 1,
-      "durationMs": 4969,
+      "attempts": 2,
+      "durationMs": 7584,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -883,9 +889,9 @@
       "count": 33,
       "freshCount": 33,
       "attempts": 1,
-      "durationMs": 2860,
+      "durationMs": 9892,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-11-29T23:32:26.952Z"
     },
     {
@@ -898,9 +904,9 @@
       "count": 100,
       "freshCount": 100,
       "attempts": 1,
-      "durationMs": 21759,
+      "durationMs": 10642,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -908,16 +914,15 @@
       "company": "上海银行",
       "mode": "collect",
       "optional": false,
-      "status": "skipped",
-      "unchanged": true,
-      "skipped": true,
+      "status": "stale",
+      "unchanged": false,
       "count": 53,
       "freshCount": 0,
-      "attempts": 0,
-      "durationMs": 0,
-      "consecutiveFailures": 22,
+      "attempts": 1,
+      "durationMs": 2519,
+      "consecutiveFailures": 23,
       "lastSuccessAt": "2026-11-22T04:15:34.357Z",
-      "lastFailureAt": "2026-12-06T07:15:14.131Z"
+      "lastFailureAt": "2026-12-07T18:18:58.373Z"
     },
     {
       "key": "beisen-9air",
@@ -929,9 +934,9 @@
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 4105,
+      "durationMs": 2560,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -944,9 +949,9 @@
       "count": 52,
       "freshCount": 52,
       "attempts": 1,
-      "durationMs": 5581,
+      "durationMs": 6001,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -954,14 +959,14 @@
       "company": "中国南山集团",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 44,
       "freshCount": 44,
       "attempts": 1,
-      "durationMs": 5856,
+      "durationMs": 4471,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -974,9 +979,9 @@
       "count": 25,
       "freshCount": 25,
       "attempts": 1,
-      "durationMs": 11022,
+      "durationMs": 7525,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -984,16 +989,15 @@
       "company": "春风动力",
       "mode": "collect",
       "optional": false,
-      "status": "skipped",
-      "unchanged": true,
-      "skipped": true,
+      "status": "stale",
+      "unchanged": false,
       "count": 1,
       "freshCount": 0,
-      "attempts": 0,
-      "durationMs": 0,
-      "consecutiveFailures": 4,
+      "attempts": 1,
+      "durationMs": 3354,
+      "consecutiveFailures": 5,
       "lastSuccessAt": "2026-12-02T07:51:08.074Z",
-      "lastFailureAt": "2026-12-06T07:15:21.019Z"
+      "lastFailureAt": "2026-12-07T18:18:23.325Z"
     },
     {
       "key": "beisen-eoptolink",
@@ -1005,9 +1009,9 @@
       "count": 34,
       "freshCount": 34,
       "attempts": 1,
-      "durationMs": 18104,
+      "durationMs": 12327,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1020,9 +1024,9 @@
       "count": 61,
       "freshCount": 61,
       "attempts": 1,
-      "durationMs": 4628,
+      "durationMs": 4270,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1030,14 +1034,14 @@
       "company": "奕斯伟材料",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 49,
       "freshCount": 49,
       "attempts": 1,
-      "durationMs": 3391,
+      "durationMs": 8103,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1045,16 +1049,15 @@
       "company": "广东华兴银行",
       "mode": "collect",
       "optional": false,
-      "status": "skipped",
-      "unchanged": true,
-      "skipped": true,
+      "status": "stale",
+      "unchanged": false,
       "count": 13,
       "freshCount": 0,
-      "attempts": 0,
-      "durationMs": 0,
-      "consecutiveFailures": 6,
+      "attempts": 1,
+      "durationMs": 4890,
+      "consecutiveFailures": 7,
       "lastSuccessAt": "2026-11-29T23:32:23.095Z",
-      "lastFailureAt": "2026-12-06T07:15:03.298Z"
+      "lastFailureAt": "2026-12-07T18:19:24.871Z"
     },
     {
       "key": "beisen-asymchem",
@@ -1066,9 +1069,9 @@
       "count": 58,
       "freshCount": 58,
       "attempts": 1,
-      "durationMs": 6147,
+      "durationMs": 5514,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1081,9 +1084,9 @@
       "count": 109,
       "freshCount": 109,
       "attempts": 1,
-      "durationMs": 6166,
+      "durationMs": 3121,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1093,12 +1096,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 216,
-      "freshCount": 216,
+      "count": 176,
+      "freshCount": 176,
       "attempts": 1,
-      "durationMs": 6454,
+      "durationMs": 7981,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1106,14 +1109,14 @@
       "company": "近岸蛋白",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 3564,
+      "durationMs": 5610,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1126,9 +1129,9 @@
       "count": 25,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 13350,
+      "durationMs": 11767,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1141,9 +1144,9 @@
       "count": 22,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 10467,
+      "durationMs": 11777,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1156,9 +1159,9 @@
       "count": 15,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11160,
+      "durationMs": 9617,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1171,9 +1174,9 @@
       "count": 31,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 14362,
+      "durationMs": 9745,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1186,9 +1189,9 @@
       "count": 21,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 10124,
+      "durationMs": 7836,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1201,9 +1204,9 @@
       "count": 11,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11552,
+      "durationMs": 6848,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1216,9 +1219,9 @@
       "count": 23,
       "freshCount": 23,
       "attempts": 1,
-      "durationMs": 12098,
+      "durationMs": 8518,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1231,9 +1234,9 @@
       "count": 51,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 16773,
+      "durationMs": 17562,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1246,9 +1249,9 @@
       "count": 15,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8201,
+      "durationMs": 25219,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1256,14 +1259,14 @@
       "company": "全量全速",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 29,
-      "freshCount": 29,
+      "status": "ok",
+      "unchanged": false,
+      "count": 30,
+      "freshCount": 30,
       "attempts": 1,
-      "durationMs": 12693,
+      "durationMs": 8748,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1276,9 +1279,9 @@
       "count": 50,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 16760,
+      "durationMs": 10841,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1291,9 +1294,9 @@
       "count": 3,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 10801,
+      "durationMs": 6984,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1306,9 +1309,9 @@
       "count": 15,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11148,
+      "durationMs": 7272,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1316,14 +1319,14 @@
       "company": "珠海万达商管",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 173,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 174,
+      "freshCount": 174,
       "attempts": 1,
-      "durationMs": 20767,
+      "durationMs": 16158,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1331,15 +1334,14 @@
       "company": "申微智创",
       "mode": "collect",
       "optional": false,
-      "status": "error",
+      "status": "ok",
       "unchanged": false,
       "count": 19,
-      "freshCount": 0,
+      "freshCount": 19,
       "attempts": 1,
-      "durationMs": 90000,
-      "error": "北森来源 beisen-swzc 超过 90 秒预算",
-      "consecutiveFailures": 1,
-      "lastSuccessAt": "2026-12-06T07:15:03.298Z",
+      "durationMs": 5265,
+      "consecutiveFailures": 0,
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": "2026-12-06T23:47:49.903Z"
     },
     {
@@ -1347,14 +1349,14 @@
       "company": "先导智能",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 77,
       "freshCount": 77,
-      "attempts": 2,
-      "durationMs": 7734,
+      "attempts": 1,
+      "durationMs": 12174,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1362,14 +1364,14 @@
       "company": "中国外运",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 300,
       "freshCount": 300,
       "attempts": 1,
-      "durationMs": 20263,
+      "durationMs": 14447,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-12-02T08:24:44.095Z"
     },
     {
@@ -1382,9 +1384,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 9291,
+      "durationMs": 7260,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-11-26T06:41:59.122Z"
     },
     {
@@ -1397,9 +1399,9 @@
       "count": 211,
       "freshCount": 211,
       "attempts": 1,
-      "durationMs": 9818,
+      "durationMs": 5060,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1412,9 +1414,9 @@
       "count": 71,
       "freshCount": 71,
       "attempts": 1,
-      "durationMs": 4536,
+      "durationMs": 19016,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1422,14 +1424,14 @@
       "company": "中电科芯片技术集团",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 92,
       "freshCount": 92,
-      "attempts": 2,
-      "durationMs": 7215,
+      "attempts": 1,
+      "durationMs": 3951,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1439,12 +1441,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 1983,
-      "freshCount": 1983,
-      "attempts": 3,
-      "durationMs": 53393,
+      "count": 1979,
+      "freshCount": 1979,
+      "attempts": 1,
+      "durationMs": 29934,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-12-03T19:12:12.534Z"
     },
     {
@@ -1454,12 +1456,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 854,
-      "freshCount": 854,
-      "attempts": 3,
-      "durationMs": 60189,
+      "count": 855,
+      "freshCount": 855,
+      "attempts": 2,
+      "durationMs": 27473,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-12-02T17:20:43.335Z"
     },
     {
@@ -1467,14 +1469,14 @@
       "company": "科远智慧",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 43,
       "freshCount": 43,
       "attempts": 1,
-      "durationMs": 4032,
+      "durationMs": 4890,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-11-29T23:32:26.952Z"
     },
     {
@@ -1482,15 +1484,16 @@
       "company": "国轩高科",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "error",
+      "unchanged": false,
       "count": 596,
-      "freshCount": 596,
+      "freshCount": 0,
       "attempts": 1,
-      "durationMs": 20662,
-      "consecutiveFailures": 0,
+      "durationMs": 90000,
+      "error": "北森来源 beisen-gotion 超过 90 秒预算",
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-06T23:47:13.251Z",
-      "lastFailureAt": null
+      "lastFailureAt": "2026-12-07T18:19:02.875Z"
     },
     {
       "key": "beisen-goldwind",
@@ -1502,9 +1505,9 @@
       "count": 76,
       "freshCount": 76,
       "attempts": 1,
-      "durationMs": 5270,
+      "durationMs": 7759,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1517,9 +1520,9 @@
       "count": 81,
       "freshCount": 81,
       "attempts": 1,
-      "durationMs": 5066,
+      "durationMs": 5428,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1532,9 +1535,9 @@
       "count": 124,
       "freshCount": 124,
       "attempts": 1,
-      "durationMs": 18945,
+      "durationMs": 26849,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1547,9 +1550,9 @@
       "count": 83,
       "freshCount": 83,
       "attempts": 1,
-      "durationMs": 19079,
+      "durationMs": 27151,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-11-29T23:31:59.672Z"
     },
     {
@@ -1562,9 +1565,9 @@
       "count": 8,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 7967,
+      "durationMs": 9850,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1577,9 +1580,9 @@
       "count": 8,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8333,
+      "durationMs": 28006,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1587,14 +1590,14 @@
       "company": "中微公司",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 160,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 149,
+      "freshCount": 149,
       "attempts": 1,
-      "durationMs": 19422,
+      "durationMs": 10132,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1602,16 +1605,15 @@
       "company": "兆易创新",
       "mode": "browser",
       "optional": false,
-      "status": "skipped",
-      "unchanged": true,
-      "skipped": true,
+      "status": "stale",
+      "unchanged": false,
       "count": 7,
       "freshCount": 0,
-      "attempts": 0,
-      "durationMs": 0,
-      "consecutiveFailures": 3,
+      "attempts": 1,
+      "durationMs": 13955,
+      "consecutiveFailures": 4,
       "lastSuccessAt": "2026-12-02T17:19:54.277Z",
-      "lastFailureAt": "2026-12-06T07:15:14.131Z"
+      "lastFailureAt": "2026-12-07T18:18:58.373Z"
     },
     {
       "key": "moka-yunhonggroup",
@@ -1623,9 +1625,9 @@
       "count": 5,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8169,
+      "durationMs": 6787,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1638,9 +1640,9 @@
       "count": 162,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 14422,
+      "durationMs": 15397,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-22T04:21:04.501Z"
     },
     {
@@ -1653,9 +1655,9 @@
       "count": 95,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12132,
+      "durationMs": 13006,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1668,9 +1670,9 @@
       "count": 22,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11157,
+      "durationMs": 8960,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1683,9 +1685,9 @@
       "count": 14,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12406,
+      "durationMs": 9640,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1698,9 +1700,9 @@
       "count": 28,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12460,
+      "durationMs": 5471,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1713,9 +1715,9 @@
       "count": 11,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 9156,
+      "durationMs": 8439,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1728,9 +1730,9 @@
       "count": 15,
       "freshCount": 15,
       "attempts": 1,
-      "durationMs": 2093,
+      "durationMs": 2778,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1743,9 +1745,9 @@
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 11695,
+      "durationMs": 3509,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1757,10 +1759,10 @@
       "unchanged": false,
       "count": 54,
       "freshCount": 54,
-      "attempts": 2,
-      "durationMs": 25694,
+      "attempts": 1,
+      "durationMs": 3714,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1772,10 +1774,10 @@
       "unchanged": false,
       "count": 53,
       "freshCount": 53,
-      "attempts": 1,
-      "durationMs": 10228,
+      "attempts": 2,
+      "durationMs": 9758,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1788,9 +1790,9 @@
       "count": 118,
       "freshCount": 118,
       "attempts": 1,
-      "durationMs": 7641,
+      "durationMs": 7052,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-11-24T10:34:12.847Z"
     },
     {
@@ -1803,9 +1805,9 @@
       "count": 42,
       "freshCount": 42,
       "attempts": 1,
-      "durationMs": 3784,
+      "durationMs": 19724,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -1813,14 +1815,14 @@
       "company": "稳健医疗",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 89,
       "freshCount": 89,
       "attempts": 1,
-      "durationMs": 9236,
+      "durationMs": 4943,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1828,14 +1830,14 @@
       "company": "麦澜德",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 20,
       "freshCount": 20,
       "attempts": 1,
-      "durationMs": 4309,
+      "durationMs": 13299,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -1845,12 +1847,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 7,
-      "freshCount": 7,
+      "count": 6,
+      "freshCount": 6,
       "attempts": 1,
-      "durationMs": 7062,
+      "durationMs": 3682,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1863,9 +1865,9 @@
       "count": 18,
       "freshCount": 18,
       "attempts": 1,
-      "durationMs": 3383,
+      "durationMs": 5350,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1878,9 +1880,9 @@
       "count": 23,
       "freshCount": 23,
       "attempts": 1,
-      "durationMs": 4100,
+      "durationMs": 3627,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-12-05T23:40:05.528Z"
     },
     {
@@ -1893,9 +1895,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 3697,
+      "durationMs": 3265,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1905,12 +1907,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 1234,
-      "freshCount": 1234,
+      "count": 1232,
+      "freshCount": 1232,
       "attempts": 1,
-      "durationMs": 25566,
+      "durationMs": 17556,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-24T10:34:02.644Z"
     },
     {
@@ -1923,9 +1925,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 3909,
+      "durationMs": 3525,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1933,14 +1935,14 @@
       "company": "天华新能",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 37,
-      "freshCount": 37,
+      "status": "ok",
+      "unchanged": false,
+      "count": 30,
+      "freshCount": 30,
       "attempts": 1,
-      "durationMs": 8482,
+      "durationMs": 11341,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1953,9 +1955,9 @@
       "count": 103,
       "freshCount": 103,
       "attempts": 1,
-      "durationMs": 12345,
+      "durationMs": 12772,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -1968,9 +1970,9 @@
       "count": 19,
       "freshCount": 19,
       "attempts": 1,
-      "durationMs": 5411,
+      "durationMs": 5717,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -1981,11 +1983,11 @@
       "status": "cached",
       "unchanged": true,
       "count": 59,
-      "freshCount": 59,
+      "freshCount": 0,
       "attempts": 1,
-      "durationMs": 15214,
+      "durationMs": 16343,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -1998,9 +2000,9 @@
       "count": 40,
       "freshCount": 40,
       "attempts": 1,
-      "durationMs": 7541,
+      "durationMs": 6140,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2013,9 +2015,9 @@
       "count": 7,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 7731,
+      "durationMs": 31813,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2028,9 +2030,9 @@
       "count": 15,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 10867,
+      "durationMs": 20568,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2038,14 +2040,14 @@
       "company": "好未来",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 14,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 12,
+      "freshCount": 12,
       "attempts": 1,
-      "durationMs": 11841,
+      "durationMs": 31171,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2058,9 +2060,9 @@
       "count": 4,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8528,
+      "durationMs": 25692,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2073,9 +2075,9 @@
       "count": 8,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8120,
+      "durationMs": 7562,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2088,9 +2090,9 @@
       "count": 41,
       "freshCount": 41,
       "attempts": 1,
-      "durationMs": 18429,
+      "durationMs": 5282,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2103,9 +2105,9 @@
       "count": 7,
       "freshCount": 7,
       "attempts": 1,
-      "durationMs": 2894,
+      "durationMs": 7065,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2118,9 +2120,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 6943,
+      "durationMs": 3803,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2133,9 +2135,9 @@
       "count": 53,
       "freshCount": 53,
       "attempts": 1,
-      "durationMs": 4589,
+      "durationMs": 4768,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2148,9 +2150,9 @@
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 3626,
+      "durationMs": 2923,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2163,9 +2165,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 6753,
+      "durationMs": 7299,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2178,9 +2180,9 @@
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 7522,
+      "durationMs": 18019,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-11-26T06:42:01.146Z"
     },
     {
@@ -2188,14 +2190,14 @@
       "company": "老乡鸡",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 13,
       "freshCount": 13,
       "attempts": 1,
-      "durationMs": 8122,
+      "durationMs": 4880,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2208,9 +2210,9 @@
       "count": 57,
       "freshCount": 57,
       "attempts": 1,
-      "durationMs": 3998,
+      "durationMs": 13917,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2223,9 +2225,9 @@
       "count": 2,
       "freshCount": 2,
       "attempts": 1,
-      "durationMs": 3167,
+      "durationMs": 2650,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2237,10 +2239,10 @@
       "unchanged": false,
       "count": 145,
       "freshCount": 145,
-      "attempts": 1,
-      "durationMs": 6476,
+      "attempts": 3,
+      "durationMs": 58760,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2253,9 +2255,9 @@
       "count": 109,
       "freshCount": 109,
       "attempts": 1,
-      "durationMs": 9558,
+      "durationMs": 10221,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2268,9 +2270,9 @@
       "count": 9,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8954,
+      "durationMs": 11878,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2283,9 +2285,9 @@
       "count": 32,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11644,
+      "durationMs": 13295,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2298,9 +2300,9 @@
       "count": 11,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 12105,
+      "durationMs": 30158,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2313,9 +2315,9 @@
       "count": 8,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 6458,
+      "durationMs": 6065,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2328,9 +2330,9 @@
       "count": 36,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 7660,
+      "durationMs": 9111,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2338,14 +2340,14 @@
       "company": "博迈医疗",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 52,
-      "freshCount": 0,
+      "freshCount": 52,
       "attempts": 1,
-      "durationMs": 13732,
+      "durationMs": 5767,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-24T04:47:21.673Z"
     },
     {
@@ -2353,14 +2355,14 @@
       "company": "源氏木语",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 42,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 36,
+      "freshCount": 36,
       "attempts": 1,
-      "durationMs": 7116,
+      "durationMs": 6719,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2368,14 +2370,14 @@
       "company": "顾家家居",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 31,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 28,
+      "freshCount": 28,
       "attempts": 1,
-      "durationMs": 8545,
+      "durationMs": 8152,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2388,9 +2390,9 @@
       "count": 8,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 8422,
+      "durationMs": 28979,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2403,9 +2405,9 @@
       "count": 82,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 9365,
+      "durationMs": 15183,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2418,9 +2420,9 @@
       "count": 5,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 7411,
+      "durationMs": 5136,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2428,30 +2430,29 @@
       "company": "上海曼伦",
       "mode": "browser",
       "optional": false,
-      "status": "skipped",
-      "unchanged": true,
-      "skipped": true,
+      "status": "stale",
+      "unchanged": false,
       "count": 7,
       "freshCount": 0,
-      "attempts": 0,
-      "durationMs": 0,
-      "consecutiveFailures": 2,
+      "attempts": 1,
+      "durationMs": 28524,
+      "consecutiveFailures": 3,
       "lastSuccessAt": "2026-12-05T00:25:09.234Z",
-      "lastFailureAt": "2026-12-06T07:15:21.019Z"
+      "lastFailureAt": "2026-12-07T18:19:24.871Z"
     },
     {
       "key": "moka-nestle",
       "company": "雀巢中国",
       "mode": "browser",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 51,
-      "freshCount": 0,
+      "status": "ok",
+      "unchanged": false,
+      "count": 50,
+      "freshCount": 50,
       "attempts": 1,
-      "durationMs": 11113,
+      "durationMs": 5347,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2464,9 +2465,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 3070,
+      "durationMs": 5125,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-11-24T07:37:16.453Z"
     },
     {
@@ -2479,9 +2480,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 4698,
+      "durationMs": 6328,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2494,9 +2495,9 @@
       "count": 20,
       "freshCount": 20,
       "attempts": 1,
-      "durationMs": 5053,
+      "durationMs": 5860,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2504,14 +2505,14 @@
       "company": "上汽大通",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 3586,
+      "durationMs": 6380,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2519,14 +2520,14 @@
       "company": "北汽集团",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 455,
-      "freshCount": 455,
+      "status": "ok",
+      "unchanged": false,
+      "count": 456,
+      "freshCount": 456,
       "attempts": 1,
-      "durationMs": 9807,
+      "durationMs": 7235,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2539,9 +2540,9 @@
       "count": 137,
       "freshCount": 137,
       "attempts": 1,
-      "durationMs": 5409,
+      "durationMs": 8015,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2549,14 +2550,14 @@
       "company": "华泰资产",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 3438,
+      "durationMs": 2572,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2569,9 +2570,9 @@
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 5167,
+      "durationMs": 8725,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2584,9 +2585,9 @@
       "count": 40,
       "freshCount": 40,
       "attempts": 1,
-      "durationMs": 3486,
+      "durationMs": 3127,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-11-24T10:34:02.644Z"
     },
     {
@@ -2594,14 +2595,14 @@
       "company": "当虹科技",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 4620,
+      "durationMs": 3072,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2609,14 +2610,14 @@
       "company": "晶合集成",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 25,
       "freshCount": 25,
       "attempts": 1,
-      "durationMs": 2578,
+      "durationMs": 2697,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2629,9 +2630,9 @@
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 10301,
+      "durationMs": 3354,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2643,10 +2644,10 @@
       "unchanged": false,
       "count": 17,
       "freshCount": 17,
-      "attempts": 1,
-      "durationMs": 4367,
+      "attempts": 2,
+      "durationMs": 5342,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2659,9 +2660,9 @@
       "count": 27,
       "freshCount": 27,
       "attempts": 1,
-      "durationMs": 9079,
+      "durationMs": 4982,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2674,9 +2675,9 @@
       "count": 21,
       "freshCount": 21,
       "attempts": 1,
-      "durationMs": 4873,
+      "durationMs": 2884,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2684,14 +2685,14 @@
       "company": "第一医药",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 3,
       "freshCount": 3,
       "attempts": 1,
-      "durationMs": 2354,
+      "durationMs": 4266,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2701,12 +2702,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 158,
-      "freshCount": 158,
+      "count": 157,
+      "freshCount": 157,
       "attempts": 1,
-      "durationMs": 6857,
+      "durationMs": 6978,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2718,10 +2719,10 @@
       "unchanged": false,
       "count": 24,
       "freshCount": 24,
-      "attempts": 2,
-      "durationMs": 21308,
+      "attempts": 1,
+      "durationMs": 7602,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2729,14 +2730,14 @@
       "company": "西南水泥",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 4100,
+      "durationMs": 21123,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2749,9 +2750,9 @@
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 3654,
+      "durationMs": 2877,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2764,9 +2765,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 3897,
+      "durationMs": 6737,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2779,9 +2780,9 @@
       "count": 57,
       "freshCount": 57,
       "attempts": 1,
-      "durationMs": 14185,
+      "durationMs": 5723,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-11-24T01:27:29.293Z"
     },
     {
@@ -2794,9 +2795,9 @@
       "count": 92,
       "freshCount": 92,
       "attempts": 1,
-      "durationMs": 4672,
+      "durationMs": 3835,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2809,9 +2810,9 @@
       "count": 29,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 7483,
+      "durationMs": 27250,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2819,14 +2820,14 @@
       "company": "瑞沃德",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 31,
       "freshCount": 31,
       "attempts": 1,
-      "durationMs": 2700,
+      "durationMs": 5034,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -2839,9 +2840,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 2748,
+      "durationMs": 2634,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2854,9 +2855,9 @@
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 3638,
+      "durationMs": 6657,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2869,9 +2870,9 @@
       "count": 20,
       "freshCount": 20,
       "attempts": 1,
-      "durationMs": 3075,
+      "durationMs": 2956,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-25T01:37:59.554Z"
     },
     {
@@ -2884,9 +2885,9 @@
       "count": 67,
       "freshCount": 67,
       "attempts": 1,
-      "durationMs": 4332,
+      "durationMs": 4057,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2899,9 +2900,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 3650,
+      "durationMs": 3083,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2909,14 +2910,14 @@
       "company": "VAMA",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 6,
-      "freshCount": 6,
+      "status": "ok",
+      "unchanged": false,
+      "count": 5,
+      "freshCount": 5,
       "attempts": 1,
-      "durationMs": 4471,
+      "durationMs": 3199,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -2929,9 +2930,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 2859,
+      "durationMs": 3497,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -2944,9 +2945,9 @@
       "count": 14,
       "freshCount": 14,
       "attempts": 1,
-      "durationMs": 4675,
+      "durationMs": 19046,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2959,9 +2960,9 @@
       "count": 25,
       "freshCount": 25,
       "attempts": 1,
-      "durationMs": 20053,
+      "durationMs": 9107,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -2969,14 +2970,14 @@
       "company": "苏纳光电",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 20,
       "freshCount": 20,
       "attempts": 1,
-      "durationMs": 3587,
+      "durationMs": 10144,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -2988,10 +2989,10 @@
       "unchanged": true,
       "count": 24,
       "freshCount": 24,
-      "attempts": 1,
-      "durationMs": 6621,
+      "attempts": 2,
+      "durationMs": 6283,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3004,9 +3005,9 @@
       "count": 24,
       "freshCount": 24,
       "attempts": 1,
-      "durationMs": 5074,
+      "durationMs": 4463,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3019,9 +3020,9 @@
       "count": 2,
       "freshCount": 2,
       "attempts": 1,
-      "durationMs": 19234,
+      "durationMs": 4529,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3029,14 +3030,14 @@
       "company": "深水咨询",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 3619,
+      "durationMs": 2504,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3049,9 +3050,9 @@
       "count": 24,
       "freshCount": 24,
       "attempts": 1,
-      "durationMs": 7616,
+      "durationMs": 4191,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3064,9 +3065,9 @@
       "count": 41,
       "freshCount": 41,
       "attempts": 1,
-      "durationMs": 6672,
+      "durationMs": 4428,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3079,9 +3080,9 @@
       "count": 76,
       "freshCount": 76,
       "attempts": 1,
-      "durationMs": 20489,
+      "durationMs": 6271,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3094,9 +3095,9 @@
       "count": 5,
       "freshCount": 5,
       "attempts": 1,
-      "durationMs": 3805,
+      "durationMs": 6891,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3104,14 +3105,14 @@
       "company": "泰格医药",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 213,
       "freshCount": 213,
       "attempts": 1,
-      "durationMs": 5752,
+      "durationMs": 6257,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3124,9 +3125,9 @@
       "count": 73,
       "freshCount": 73,
       "attempts": 1,
-      "durationMs": 5176,
+      "durationMs": 3896,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3139,9 +3140,9 @@
       "count": 20,
       "freshCount": 20,
       "attempts": 1,
-      "durationMs": 2633,
+      "durationMs": 2595,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3151,12 +3152,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 17,
-      "freshCount": 17,
+      "count": 18,
+      "freshCount": 18,
       "attempts": 1,
-      "durationMs": 4111,
+      "durationMs": 7249,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3169,9 +3170,9 @@
       "count": 98,
       "freshCount": 98,
       "attempts": 1,
-      "durationMs": 6644,
+      "durationMs": 8777,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": "2026-12-02T08:24:47.172Z"
     },
     {
@@ -3184,9 +3185,9 @@
       "count": 47,
       "freshCount": 47,
       "attempts": 1,
-      "durationMs": 6305,
+      "durationMs": 6413,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3199,9 +3200,9 @@
       "count": 83,
       "freshCount": 83,
       "attempts": 1,
-      "durationMs": 6031,
+      "durationMs": 3964,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3214,9 +3215,9 @@
       "count": 5,
       "freshCount": 5,
       "attempts": 1,
-      "durationMs": 3254,
+      "durationMs": 3182,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-12-02T08:24:44.095Z"
     },
     {
@@ -3224,14 +3225,14 @@
       "company": "三元食品",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 6,
-      "freshCount": 6,
+      "status": "ok",
+      "unchanged": false,
+      "count": 8,
+      "freshCount": 8,
       "attempts": 1,
-      "durationMs": 3716,
+      "durationMs": 6667,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3244,9 +3245,9 @@
       "count": 3,
       "freshCount": 3,
       "attempts": 1,
-      "durationMs": 3187,
+      "durationMs": 4597,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3254,14 +3255,14 @@
       "company": "来伊份",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 3,
       "freshCount": 3,
       "attempts": 1,
-      "durationMs": 6399,
+      "durationMs": 2462,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3274,9 +3275,9 @@
       "count": 20,
       "freshCount": 20,
       "attempts": 1,
-      "durationMs": 3785,
+      "durationMs": 4465,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3289,9 +3290,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 5080,
+      "durationMs": 3393,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3304,9 +3305,9 @@
       "count": 51,
       "freshCount": 51,
       "attempts": 1,
-      "durationMs": 5787,
+      "durationMs": 5512,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-12-02T08:24:44.095Z"
     },
     {
@@ -3319,9 +3320,9 @@
       "count": 1,
       "freshCount": 1,
       "attempts": 1,
-      "durationMs": 2499,
+      "durationMs": 2462,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3329,14 +3330,14 @@
       "company": "济川药业",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 21,
       "freshCount": 21,
-      "attempts": 1,
-      "durationMs": 3248,
+      "attempts": 2,
+      "durationMs": 10219,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3349,9 +3350,9 @@
       "count": 2,
       "freshCount": 2,
       "attempts": 1,
-      "durationMs": 3496,
+      "durationMs": 3097,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3361,12 +3362,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 346,
-      "freshCount": 346,
+      "count": 343,
+      "freshCount": 343,
       "attempts": 1,
-      "durationMs": 12533,
+      "durationMs": 11339,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3379,9 +3380,9 @@
       "count": 60,
       "freshCount": 0,
       "attempts": 1,
-      "durationMs": 11650,
+      "durationMs": 22772,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-11-22T04:50:09.183Z"
     },
     {
@@ -3389,14 +3390,14 @@
       "company": "比亚迪",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 372,
-      "freshCount": 372,
+      "status": "ok",
+      "unchanged": false,
+      "count": 371,
+      "freshCount": 371,
       "attempts": 1,
-      "durationMs": 7727,
+      "durationMs": 6427,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3409,9 +3410,9 @@
       "count": 35,
       "freshCount": 35,
       "attempts": 1,
-      "durationMs": 2222,
+      "durationMs": 1676,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -3424,9 +3425,9 @@
       "count": 32,
       "freshCount": 32,
       "attempts": 1,
-      "durationMs": 5629,
+      "durationMs": 18808,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3439,9 +3440,9 @@
       "count": 23,
       "freshCount": 23,
       "attempts": 1,
-      "durationMs": 4022,
+      "durationMs": 5849,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3454,9 +3455,9 @@
       "count": 2,
       "freshCount": 2,
       "attempts": 1,
-      "durationMs": 19091,
+      "durationMs": 4136,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3469,9 +3470,9 @@
       "count": 30,
       "freshCount": 30,
       "attempts": 1,
-      "durationMs": 2934,
+      "durationMs": 3164,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3479,14 +3480,14 @@
       "company": "拓荆科技",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 66,
       "freshCount": 66,
       "attempts": 1,
-      "durationMs": 3579,
+      "durationMs": 3457,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3496,12 +3497,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 61,
-      "freshCount": 61,
+      "count": 60,
+      "freshCount": 60,
       "attempts": 1,
-      "durationMs": 5073,
+      "durationMs": 3344,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3514,9 +3515,9 @@
       "count": 78,
       "freshCount": 78,
       "attempts": 1,
-      "durationMs": 7331,
+      "durationMs": 6224,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3524,14 +3525,14 @@
       "company": "新东方",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 1583,
-      "freshCount": 1583,
+      "status": "ok",
+      "unchanged": false,
+      "count": 1584,
+      "freshCount": 1584,
       "attempts": 2,
-      "durationMs": 41158,
+      "durationMs": 53478,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-11-28T00:54:12.610Z"
     },
     {
@@ -3544,9 +3545,9 @@
       "count": 107,
       "freshCount": 107,
       "attempts": 1,
-      "durationMs": 6611,
+      "durationMs": 4735,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3554,14 +3555,14 @@
       "company": "复宏汉霖",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 23,
-      "freshCount": 23,
+      "status": "ok",
+      "unchanged": false,
+      "count": 24,
+      "freshCount": 24,
       "attempts": 1,
-      "durationMs": 4962,
+      "durationMs": 6531,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3574,9 +3575,9 @@
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 4421,
+      "durationMs": 6285,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3584,14 +3585,14 @@
       "company": "联影医疗",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 140,
-      "freshCount": 140,
+      "status": "ok",
+      "unchanged": false,
+      "count": 141,
+      "freshCount": 141,
       "attempts": 1,
-      "durationMs": 4504,
+      "durationMs": 6457,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3599,14 +3600,14 @@
       "company": "德邦快递",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 7,
       "freshCount": 7,
       "attempts": 1,
-      "durationMs": 3085,
+      "durationMs": 10598,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3619,9 +3620,9 @@
       "count": 43,
       "freshCount": 43,
       "attempts": 1,
-      "durationMs": 4839,
+      "durationMs": 6701,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3634,9 +3635,9 @@
       "count": 97,
       "freshCount": 97,
       "attempts": 1,
-      "durationMs": 5508,
+      "durationMs": 5787,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3644,14 +3645,14 @@
       "company": "天职国际",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 108,
       "freshCount": 108,
-      "attempts": 2,
-      "durationMs": 30315,
+      "attempts": 1,
+      "durationMs": 5680,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3664,9 +3665,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 4681,
+      "durationMs": 3448,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3674,14 +3675,14 @@
       "company": "泡泡玛特",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 13,
-      "freshCount": 13,
+      "status": "ok",
+      "unchanged": false,
+      "count": 12,
+      "freshCount": 12,
       "attempts": 1,
-      "durationMs": 3391,
+      "durationMs": 6721,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3694,9 +3695,9 @@
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 3462,
+      "durationMs": 12956,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3709,9 +3710,9 @@
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 3957,
+      "durationMs": 6679,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3724,9 +3725,9 @@
       "count": 43,
       "freshCount": 43,
       "attempts": 1,
-      "durationMs": 2987,
+      "durationMs": 4184,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3739,9 +3740,9 @@
       "count": 26,
       "freshCount": 26,
       "attempts": 1,
-      "durationMs": 16658,
+      "durationMs": 3615,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3754,9 +3755,9 @@
       "count": 16,
       "freshCount": 16,
       "attempts": 1,
-      "durationMs": 3663,
+      "durationMs": 4167,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": "2026-11-24T10:34:12.847Z"
     },
     {
@@ -3769,9 +3770,9 @@
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 4136,
+      "durationMs": 4478,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3784,9 +3785,9 @@
       "count": 14,
       "freshCount": 14,
       "attempts": 1,
-      "durationMs": 6432,
+      "durationMs": 4357,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3798,10 +3799,10 @@
       "unchanged": true,
       "count": 863,
       "freshCount": 863,
-      "attempts": 2,
-      "durationMs": 30309,
+      "attempts": 1,
+      "durationMs": 16654,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3814,9 +3815,9 @@
       "count": 1,
       "freshCount": 1,
       "attempts": 1,
-      "durationMs": 2845,
+      "durationMs": 3134,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3826,12 +3827,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 369,
-      "freshCount": 369,
+      "count": 370,
+      "freshCount": 370,
       "attempts": 1,
-      "durationMs": 10290,
+      "durationMs": 7372,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-26T07:26:03.081Z"
     },
     {
@@ -3839,14 +3840,14 @@
       "company": "阳光保险集团",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 264,
-      "freshCount": 264,
-      "attempts": 1,
-      "durationMs": 8223,
+      "status": "ok",
+      "unchanged": false,
+      "count": 265,
+      "freshCount": 265,
+      "attempts": 2,
+      "durationMs": 22618,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3859,9 +3860,9 @@
       "count": 200,
       "freshCount": 200,
       "attempts": 1,
-      "durationMs": 7094,
+      "durationMs": 6476,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -3869,14 +3870,14 @@
       "company": "申能集团",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 141,
       "freshCount": 141,
       "attempts": 1,
-      "durationMs": 6013,
+      "durationMs": 9399,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3889,9 +3890,9 @@
       "count": 106,
       "freshCount": 106,
       "attempts": 1,
-      "durationMs": 8682,
+      "durationMs": 4634,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-26T08:02:26.323Z"
     },
     {
@@ -3904,9 +3905,9 @@
       "count": 99,
       "freshCount": 99,
       "attempts": 1,
-      "durationMs": 20657,
+      "durationMs": 19467,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3918,10 +3919,10 @@
       "unchanged": true,
       "count": 91,
       "freshCount": 91,
-      "attempts": 2,
-      "durationMs": 8083,
+      "attempts": 1,
+      "durationMs": 5754,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": "2026-11-26T01:22:38.210Z"
     },
     {
@@ -3934,9 +3935,9 @@
       "count": 71,
       "freshCount": 71,
       "attempts": 1,
-      "durationMs": 4969,
+      "durationMs": 10199,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -3946,12 +3947,12 @@
       "optional": false,
       "status": "ok",
       "unchanged": false,
-      "count": 67,
-      "freshCount": 67,
+      "count": 63,
+      "freshCount": 63,
       "attempts": 1,
-      "durationMs": 7492,
+      "durationMs": 9755,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3959,14 +3960,14 @@
       "company": "中冶京诚",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 65,
       "freshCount": 65,
       "attempts": 1,
-      "durationMs": 5796,
+      "durationMs": 8294,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -3979,9 +3980,9 @@
       "count": 64,
       "freshCount": 64,
       "attempts": 1,
-      "durationMs": 4434,
+      "durationMs": 5322,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -3994,9 +3995,9 @@
       "count": 16,
       "freshCount": 16,
       "attempts": 1,
-      "durationMs": 16608,
+      "durationMs": 2785,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4009,9 +4010,9 @@
       "count": 49,
       "freshCount": 49,
       "attempts": 1,
-      "durationMs": 4860,
+      "durationMs": 7566,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4024,9 +4025,9 @@
       "count": 48,
       "freshCount": 48,
       "attempts": 1,
-      "durationMs": 4189,
+      "durationMs": 4566,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4039,9 +4040,9 @@
       "count": 46,
       "freshCount": 46,
       "attempts": 1,
-      "durationMs": 6233,
+      "durationMs": 4449,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4054,9 +4055,9 @@
       "count": 45,
       "freshCount": 45,
       "attempts": 1,
-      "durationMs": 3938,
+      "durationMs": 4479,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4069,9 +4070,9 @@
       "count": 42,
       "freshCount": 42,
       "attempts": 1,
-      "durationMs": 4153,
+      "durationMs": 4661,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4084,9 +4085,9 @@
       "count": 39,
       "freshCount": 39,
       "attempts": 1,
-      "durationMs": 4744,
+      "durationMs": 3573,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": "2026-11-26T01:22:38.210Z"
     },
     {
@@ -4094,14 +4095,14 @@
       "company": "雪川农业",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 38,
       "freshCount": 38,
       "attempts": 1,
-      "durationMs": 3484,
+      "durationMs": 5678,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4114,9 +4115,9 @@
       "count": 30,
       "freshCount": 30,
       "attempts": 1,
-      "durationMs": 17516,
+      "durationMs": 5494,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4129,9 +4130,9 @@
       "count": 36,
       "freshCount": 36,
       "attempts": 1,
-      "durationMs": 5501,
+      "durationMs": 6175,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4139,14 +4140,14 @@
       "company": "交控科技",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 36,
       "freshCount": 36,
       "attempts": 1,
-      "durationMs": 6997,
+      "durationMs": 12447,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-12-02T17:20:43.335Z"
     },
     {
@@ -4159,9 +4160,9 @@
       "count": 35,
       "freshCount": 35,
       "attempts": 1,
-      "durationMs": 4714,
+      "durationMs": 5958,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4174,9 +4175,9 @@
       "count": 33,
       "freshCount": 33,
       "attempts": 1,
-      "durationMs": 3771,
+      "durationMs": 5322,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4189,9 +4190,9 @@
       "count": 32,
       "freshCount": 32,
       "attempts": 1,
-      "durationMs": 5198,
+      "durationMs": 7071,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4199,14 +4200,14 @@
       "company": "良福制药",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 30,
       "freshCount": 30,
       "attempts": 1,
-      "durationMs": 4879,
+      "durationMs": 4588,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4219,9 +4220,9 @@
       "count": 27,
       "freshCount": 27,
       "attempts": 1,
-      "durationMs": 2551,
+      "durationMs": 4757,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4234,9 +4235,9 @@
       "count": 24,
       "freshCount": 24,
       "attempts": 1,
-      "durationMs": 4201,
+      "durationMs": 6943,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4244,16 +4245,15 @@
       "company": "奥克斯集团",
       "mode": "collect",
       "optional": false,
-      "status": "skipped",
-      "unchanged": true,
-      "skipped": true,
+      "status": "stale",
+      "unchanged": false,
       "count": 24,
       "freshCount": 0,
-      "attempts": 0,
-      "durationMs": 0,
-      "consecutiveFailures": 20,
+      "attempts": 1,
+      "durationMs": 3895,
+      "consecutiveFailures": 21,
       "lastSuccessAt": "2026-11-24T01:23:11.255Z",
-      "lastFailureAt": "2026-12-06T07:15:30.013Z"
+      "lastFailureAt": "2026-12-07T18:19:02.875Z"
     },
     {
       "key": "beisen-skoito",
@@ -4265,9 +4265,9 @@
       "count": 23,
       "freshCount": 23,
       "attempts": 1,
-      "durationMs": 5325,
+      "durationMs": 4061,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4275,14 +4275,14 @@
       "company": "建投国际",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 23,
       "freshCount": 23,
       "attempts": 1,
-      "durationMs": 5540,
+      "durationMs": 3261,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4295,9 +4295,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 3333,
+      "durationMs": 6570,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4310,9 +4310,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 3079,
+      "durationMs": 4862,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4325,9 +4325,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 4416,
+      "durationMs": 4348,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4340,9 +4340,9 @@
       "count": 22,
       "freshCount": 22,
       "attempts": 1,
-      "durationMs": 2663,
+      "durationMs": 4857,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4355,9 +4355,9 @@
       "count": 21,
       "freshCount": 21,
       "attempts": 1,
-      "durationMs": 3334,
+      "durationMs": 2802,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4369,10 +4369,10 @@
       "unchanged": false,
       "count": 21,
       "freshCount": 21,
-      "attempts": 1,
-      "durationMs": 4049,
+      "attempts": 2,
+      "durationMs": 19615,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4384,10 +4384,10 @@
       "unchanged": false,
       "count": 20,
       "freshCount": 20,
-      "attempts": 2,
-      "durationMs": 5789,
+      "attempts": 1,
+      "durationMs": 7157,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4400,9 +4400,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 17657,
+      "durationMs": 2402,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4415,9 +4415,9 @@
       "count": 15,
       "freshCount": 15,
       "attempts": 1,
-      "durationMs": 2928,
+      "durationMs": 3646,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4430,9 +4430,9 @@
       "count": 19,
       "freshCount": 19,
       "attempts": 1,
-      "durationMs": 4533,
+      "durationMs": 5010,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4444,10 +4444,10 @@
       "unchanged": false,
       "count": 18,
       "freshCount": 18,
-      "attempts": 2,
-      "durationMs": 25770,
+      "attempts": 1,
+      "durationMs": 6744,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4460,9 +4460,9 @@
       "count": 16,
       "freshCount": 16,
       "attempts": 1,
-      "durationMs": 4458,
+      "durationMs": 5079,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4475,9 +4475,9 @@
       "count": 16,
       "freshCount": 16,
       "attempts": 1,
-      "durationMs": 2852,
+      "durationMs": 3793,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4490,9 +4490,9 @@
       "count": 13,
       "freshCount": 13,
       "attempts": 1,
-      "durationMs": 6137,
+      "durationMs": 4677,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4505,9 +4505,9 @@
       "count": 13,
       "freshCount": 13,
       "attempts": 1,
-      "durationMs": 3642,
+      "durationMs": 6877,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4520,9 +4520,9 @@
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 4604,
+      "durationMs": 4978,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": "2026-12-02T17:20:43.335Z"
     },
     {
@@ -4535,9 +4535,9 @@
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 2202,
+      "durationMs": 2762,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4545,14 +4545,14 @@
       "company": "华康医疗",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 3666,
+      "durationMs": 6845,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4560,14 +4560,14 @@
       "company": "灵明光子",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 8534,
+      "durationMs": 3650,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4580,9 +4580,9 @@
       "count": 12,
       "freshCount": 12,
       "attempts": 1,
-      "durationMs": 2270,
+      "durationMs": 4759,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4590,14 +4590,14 @@
       "company": "深圳城安院",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
-      "count": 10,
-      "freshCount": 10,
+      "status": "ok",
+      "unchanged": false,
+      "count": 9,
+      "freshCount": 9,
       "attempts": 1,
-      "durationMs": 4536,
+      "durationMs": 2761,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4610,9 +4610,9 @@
       "count": 23,
       "freshCount": 23,
       "attempts": 1,
-      "durationMs": 3863,
+      "durationMs": 3483,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4625,9 +4625,9 @@
       "count": 11,
       "freshCount": 11,
       "attempts": 1,
-      "durationMs": 4611,
+      "durationMs": 6411,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4640,9 +4640,9 @@
       "count": 10,
       "freshCount": 10,
       "attempts": 1,
-      "durationMs": 3673,
+      "durationMs": 19233,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4655,9 +4655,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 3187,
+      "durationMs": 3752,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4670,9 +4670,9 @@
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 3949,
+      "durationMs": 3701,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4680,14 +4680,14 @@
       "company": "享道出行",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 9,
       "freshCount": 9,
       "attempts": 1,
-      "durationMs": 3073,
+      "durationMs": 2734,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4700,9 +4700,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 2509,
+      "durationMs": 2927,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4715,9 +4715,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 6371,
+      "durationMs": 2229,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4730,9 +4730,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 6442,
+      "durationMs": 6882,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4745,9 +4745,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 3331,
+      "durationMs": 2983,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4755,15 +4755,15 @@
       "company": "锐明技术",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
+      "status": "stale",
       "unchanged": false,
       "count": 7,
-      "freshCount": 7,
+      "freshCount": 0,
       "attempts": 1,
-      "durationMs": 2175,
-      "consecutiveFailures": 0,
+      "durationMs": 3966,
+      "consecutiveFailures": 1,
       "lastSuccessAt": "2026-12-06T23:47:13.251Z",
-      "lastFailureAt": null
+      "lastFailureAt": "2026-12-07T18:19:02.875Z"
     },
     {
       "key": "beisen-lgmg",
@@ -4775,9 +4775,9 @@
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 3674,
+      "durationMs": 3240,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4790,9 +4790,9 @@
       "count": 6,
       "freshCount": 6,
       "attempts": 1,
-      "durationMs": 5338,
+      "durationMs": 3595,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4800,14 +4800,14 @@
       "company": "碧橙数字",
       "mode": "collect",
       "optional": false,
-      "status": "cached",
-      "unchanged": true,
+      "status": "ok",
+      "unchanged": false,
       "count": 5,
       "freshCount": 5,
       "attempts": 1,
-      "durationMs": 16135,
+      "durationMs": 4342,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4820,9 +4820,9 @@
       "count": 5,
       "freshCount": 5,
       "attempts": 1,
-      "durationMs": 2815,
+      "durationMs": 4685,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -4835,9 +4835,9 @@
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 2642,
+      "durationMs": 6147,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4850,9 +4850,9 @@
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 9683,
+      "durationMs": 3097,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4860,12 +4860,13 @@
       "company": "震坤行",
       "mode": "collect",
       "optional": false,
-      "status": "stale",
-      "unchanged": false,
+      "status": "skipped",
+      "unchanged": true,
+      "skipped": true,
       "count": 4,
       "freshCount": 0,
-      "attempts": 1,
-      "durationMs": 2681,
+      "attempts": 0,
+      "durationMs": 0,
       "consecutiveFailures": 5,
       "lastSuccessAt": "2026-12-01T02:18:21.273Z",
       "lastFailureAt": "2026-12-06T23:47:20.879Z"
@@ -4875,14 +4876,14 @@
       "company": "润丰股份",
       "mode": "collect",
       "optional": false,
-      "status": "ok",
-      "unchanged": false,
+      "status": "cached",
+      "unchanged": true,
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 6160,
+      "durationMs": 3153,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -4895,9 +4896,9 @@
       "count": 4,
       "freshCount": 4,
       "attempts": 1,
-      "durationMs": 3228,
+      "durationMs": 4503,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4910,9 +4911,9 @@
       "count": 3,
       "freshCount": 3,
       "attempts": 1,
-      "durationMs": 3521,
+      "durationMs": 4905,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4925,9 +4926,9 @@
       "count": 2,
       "freshCount": 2,
       "attempts": 1,
-      "durationMs": 2783,
+      "durationMs": 4870,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.879Z",
+      "lastSuccessAt": "2026-12-07T18:19:24.871Z",
       "lastFailureAt": null
     },
     {
@@ -4939,10 +4940,10 @@
       "unchanged": true,
       "count": 3,
       "freshCount": 3,
-      "attempts": 1,
-      "durationMs": 4749,
+      "attempts": 2,
+      "durationMs": 20052,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:20.077Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4955,9 +4956,9 @@
       "count": 7,
       "freshCount": 7,
       "attempts": 1,
-      "durationMs": 3692,
+      "durationMs": 4271,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:58.373Z",
       "lastFailureAt": null
     },
     {
@@ -4970,9 +4971,9 @@
       "count": 21,
       "freshCount": 21,
       "attempts": 1,
-      "durationMs": 4213,
+      "durationMs": 4893,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:18:23.325Z",
       "lastFailureAt": null
     },
     {
@@ -4985,9 +4986,9 @@
       "count": 16,
       "freshCount": 16,
       "attempts": 1,
-      "durationMs": 3219,
+      "durationMs": 5008,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:46:54.779Z",
+      "lastSuccessAt": "2026-12-07T18:19:02.875Z",
       "lastFailureAt": null
     },
     {
@@ -5000,9 +5001,9 @@
       "count": 8,
       "freshCount": 8,
       "attempts": 1,
-      "durationMs": 3366,
+      "durationMs": 2173,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:49.903Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     },
     {
@@ -5015,9 +5016,9 @@
       "count": 5,
       "freshCount": 5,
       "attempts": 1,
-      "durationMs": 2742,
+      "durationMs": 2078,
       "consecutiveFailures": 0,
-      "lastSuccessAt": "2026-12-06T23:47:13.251Z",
+      "lastSuccessAt": "2026-12-07T18:18:27.292Z",
       "lastFailureAt": null
     }
   ]
