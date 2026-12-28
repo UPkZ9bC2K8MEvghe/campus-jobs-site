@@ -3,12 +3,13 @@
   'use strict';
 
   // 同源优先：pages.dev 的 data/ 每次部署都是最新数据（短缓存），最可靠。
-  // 公开镜像只作兜底：jsDelivr @master 分支缓存最长 12 小时且给浏览器 7 天缓存，GitHub Pages 在部分网络下很慢，
-  // 所以镜像请求必须带时间桶参数 + no-store，防止再次读回旧版本
+  // 兜底顺序：GitHub Pages 镜像（随主仓库强推重建，数据新鲜）在前；jsDelivr @master 分支缓存最长 12 小时、
+  // 给浏览器 7 天缓存，且镜像仓库超 50MB 后分支解析可能长期不刷新，只能放最后碰运气。
+  // 镜像请求一律带时间桶参数 + no-store，防止读回浏览器或 CDN 的旧版本
   const DATA_SOURCES = [
     'data/',
-    'https://cdn.jsdelivr.net/gh/UPkZ9bC2K8MEvghe/campus-jobs-site@master/data/',
     'https://upkz9bc2k8mevghe.github.io/campus-jobs-site/data/',
+    'https://cdn.jsdelivr.net/gh/UPkZ9bC2K8MEvghe/campus-jobs-site@master/data/',
   ];
   let dataBase = DATA_SOURCES[0];
   const PAGE_SIZE = 60;
