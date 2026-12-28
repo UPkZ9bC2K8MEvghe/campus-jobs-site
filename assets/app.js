@@ -2,11 +2,13 @@
 (() => {
   'use strict';
 
-  // 数据同时发布在公开镜像；pages.dev 在部分网络下会卡住大文件，镜像优先、同源兜底
+  // 同源优先：pages.dev 的 data/ 每次部署都是最新数据（短缓存），最可靠。
+  // 公开镜像只作兜底：jsDelivr @master 分支缓存最长 12 小时且给浏览器 7 天缓存，GitHub Pages 在部分网络下很慢，
+  // 所以镜像请求必须带时间桶参数 + no-store，防止再次读回旧版本
   const DATA_SOURCES = [
-    'https://upkz9bc2k8mevghe.github.io/campus-jobs-site/data/',
-    'https://cdn.jsdelivr.net/gh/UPkZ9bC2K8MEvghe/campus-jobs-site@master/data/',
     'data/',
+    'https://cdn.jsdelivr.net/gh/UPkZ9bC2K8MEvghe/campus-jobs-site@master/data/',
+    'https://upkz9bc2k8mevghe.github.io/campus-jobs-site/data/',
   ];
   let dataBase = DATA_SOURCES[0];
   const PAGE_SIZE = 60;
@@ -667,10 +669,14 @@
     const bases = [dataBase, ...DATA_SOURCES.filter((base) => base !== dataBase)];
     for (const base of bases) {
       const controller = new AbortController();
-      const limit = base === 'data/' ? Math.max(timeout, 20000) : timeout;
+      const local = base === 'data/';
+      const limit = local ? Math.max(timeout, 20000) : timeout;
       const timer = setTimeout(() => controller.abort(), limit);
       try {
-        const res = await fetch(`${base}${name}`, { signal: controller.signal });
+        // 镜像（jsDelivr @master / GitHub Pages）会按分支缓存到旧版本，再叠加浏览器 7 天缓存：
+        // 带 10 分钟粒度时间桶绕开既有缓存；同源 data/ 本身短缓存，直接取
+        const url = local ? `${base}${name}` : `${base}${name}?t=${Math.floor(Date.now() / 600000)}`;
+        const res = await fetch(url, { signal: controller.signal, cache: local ? 'default' : 'no-store' });
         if (!res.ok) throw new Error(`${name} 加载失败: ${res.status}`);
         const data = await res.json();
         dataBase = base;
@@ -2603,6 +2609,7 @@
       const log = await loadJSON('changelog.json');
       const added = (log.added || []).length;
       const removed = (log.removed || []).length;
+      if (log.generatedAt) el.lastUpdated.textContent = new Date(log.generatedAt).toLocaleString('zh-CN');
       el.changelogNote.textContent = added || removed ? ` · 本次更新 +${added}${removed ? ` / -${removed}` : ''}` : '';
     } catch { el.changelogNote.textContent = ''; }
   }
