@@ -1,5 +1,5 @@
 // 构建静态产物到 dist/，供 Cloudflare Pages 直接发布（避免把 node_modules 传上去）
-import { cp, mkdir, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -11,7 +11,8 @@ await mkdir(DIST, { recursive: true });
 
 // 只在构建期使用的源数据，不随站点发布（Cloudflare Pages 单文件上限 25 MiB）
 // data/archive 是给人下载的数据资产（每日全量快照，90 天累计约 68 MB），站点不需要，也不该每次部署都传一遍
-const SKIP = ['data/supplement.json', 'data/docs-revisions.json', 'data/bitable-revisions.json', 'data/archive'];
+// data/history 是批次观测流水账（仅构建期统计用，当月明文会涨到 60+ MiB，前端与公开 API 均不读取）
+const SKIP = ['data/supplement.json', 'data/docs-revisions.json', 'data/bitable-revisions.json', 'data/archive', 'data/history'];
 
 for (const name of FILES) {
   const from = path.join(ROOT, name);
@@ -24,5 +25,21 @@ for (const name of FILES) {
 }
 
 for (const name of SKIP) await rm(path.join(DIST, name), { recursive: true, force: true });
+
+// 发布前自检：Cloudflare Pages 单文件上限 25 MiB，超限会让 wrangler deploy 在流水线最后一步才失败、线上静默停更
+const LIMIT = 25 * 1024 * 1024;
+const oversize = [];
+async function walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walk(p);
+    else if ((await stat(p)).size > LIMIT) oversize.push(`${path.relative(ROOT, p)} (${((await stat(p)).size / 1048576).toFixed(1)} MiB)`);
+  }
+}
+await walk(DIST);
+if (oversize.length) {
+  console.error(`✘ 以下文件超过 Cloudflare Pages 25 MiB 单文件上限，请在 build-static.mjs 的 SKIP 中排除或拆分：\n  ${oversize.join('\n  ')}`);
+  process.exit(1);
+}
 
 console.log(`构建完成：${FILES.join(' / ')} → dist/`);
