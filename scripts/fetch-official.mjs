@@ -16,6 +16,31 @@ const DATA_DIR = path.resolve(__dirname, '..', 'data');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 
+// 带上 Accept-Language 等常规浏览器头：部分官网网关会直接 403 缺省头的请求（降低被误判为脚本的概率）
+const BASE_HEADERS = {
+  'User-Agent': UA,
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.6',
+};
+
+// 429/503 的 Retry-After 换算成毫秒（支持秒数与 HTTP 日期两种格式，封顶 30s 防止长时间占住分片）
+function retryAfterMs(headers) {
+  const raw = String(headers?.['retry-after'] || headers?.get?.('retry-after') || '').trim();
+  if (!raw) return 0;
+  const secs = Number(raw);
+  if (Number.isFinite(secs)) return Math.min(Math.max(secs, 0) * 1000, 30000);
+  const at = Date.parse(raw);
+  return Number.isFinite(at) ? Math.min(Math.max(at - Date.now(), 0), 30000) : 0;
+}
+
+function httpStatusError(status, headers) {
+  const err = new Error(`HTTP ${status}`);
+  err.status = status;
+  const wait = (status === 429 || status === 503) ? retryAfterMs(headers) : 0;
+  if (wait) err.retryAfterMs = wait;
+  return err;
+}
+
 function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -24,14 +49,14 @@ function todayStr() {
 function fetchText(url, timeout = 25000, redirects = 3) {
   return new Promise((resolve, reject) => {
     const lib = url.startsWith('https') ? https : http;
-    const req = lib.get(url, { headers: { 'User-Agent': UA } }, (res) => {
+    const req = lib.get(url, { headers: BASE_HEADERS }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
         res.resume();
         return resolve(fetchText(new URL(res.headers.location, url).href, timeout, redirects - 1));
       }
       if (res.statusCode !== 200) {
         res.resume();
-        return reject(new Error(`HTTP ${res.statusCode}`));
+        return reject(httpStatusError(res.statusCode, res.headers));
       }
       let d = '';
       res.on('data', (c) => { d += c; });
@@ -45,10 +70,10 @@ function fetchText(url, timeout = 25000, redirects = 3) {
 async function postJSON(url, body, headers = {}) {
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain, */*', ...headers },
+    headers: { ...BASE_HEADERS, 'Content-Type': 'application/json', Accept: 'application/json, text/plain, */*', ...headers },
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw httpStatusError(res.status, res.headers);
   return res.json();
 }
 
@@ -1403,7 +1428,8 @@ async function fetchSource(src) {
       } catch (e) {
         error = controller.signal.aborted ? budgetError : e;
         if (error.fatal) break; // 确定性失败（翻页断点/超限/一致性校验），重试无意义
-        if (attempt < 3) await sleep(1000 * 2 ** (attempt - 1));
+        // 指数退避 + 随机抖动；源站若对 429/503 给了 Retry-After 就按它等，避免越重试越被封
+        if (attempt < 3) await sleep(Math.max(1000 * 2 ** (attempt - 1) + Math.floor(Math.random() * 400), error.retryAfterMs || 0));
       }
     }
     return { rows: [], durationMs: Date.now() - started, attempts, error };

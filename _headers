@@ -2,7 +2,28 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-XSS-Protection: 0
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# 首页：唯一会渲染抓取数据的页面，脚本严格只允许同源；JSON-LD 是数据块不受 script-src 影响
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://upkz9bc2k8mevghe.github.io https://cdn.jsdelivr.net; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://upkz9bc2k8mevghe.github.io https://cdn.jsdelivr.net; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# 求职工具页：现有内联脚本 / 内联事件处理尚未外提，暂时放行内联；
+# 外部资源只允许解析 PDF/Office/图片所需的三家 CDN 与 tessdata 语言包（清单与 tools/career 的 LIB_CFG 一致）
+/tools/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# 企业静态页：构建产物含内联脚本与内联样式，脚本仅同源
+/companies/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
 # 数据文件会随抓取更新，短缓存 + 后台校验，避免用户长期看到旧数据
 /data/*
@@ -13,10 +34,6 @@
 # 静态资源文件名不带哈希，先给 7 天，配合 Service Worker 后台更新
 /assets/*
   Cache-Control: public, max-age=604800
-
-# 企业落地页：数据每天变化，1 小时缓存 + 后台校验
-/companies/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 # 面向生成式引擎的索引文件
 /llms.txt
@@ -29,12 +46,9 @@
   Cache-Control: public, max-age=3600
 
 # 入口与 Service Worker 始终回源校验
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
-# 访问量接口不缓存
+# 访问量接口不缓存（Functions 响应不吃 _headers，安全头见 functions/api/visit.js）
 /api/*
   Cache-Control: no-store
 

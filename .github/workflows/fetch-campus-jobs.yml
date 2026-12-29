@@ -31,6 +31,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # 必须显式拉 master 最新提交：schedule 事件排队 5~8 小时才派发，默认 checkout 用的是
+          # 事件入队时的 github.sha，guard 看到的是旧历史，永远判定「当天没提交」，导致 4 条 cron
+          # 全部白跑（2026-12-01 加守卫后实测反而变成每天 2~6 次数据提交）
+          ref: master
           fetch-depth: 100
 
       - id: check
@@ -161,7 +165,7 @@ jobs:
           FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
 
       - name: 数据校验
-        run: npm run validate
+        run: npm test
 
       - name: 安装 Playwright 浏览器
         uses: actions/cache@v4
@@ -194,6 +198,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 双保险：guard 通过后到这里要 10 多分钟，并发/延迟派发的另一个实例可能已提交当天数据
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            git fetch origin master --quiet || true
+            today=$(TZ=Asia/Shanghai date +%F)
+            if [ -n "$(git log origin/master --since="${today}T00:00:00+08:00" --format=%s --grep="^chore(data): 每日更新 ${today}")" ]; then
+              echo "远端 master 已有北京时间 ${today} 的数据提交，跳过本次提交与部署"
+              echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          fi
           git add data
           if git diff --cached --quiet && [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
             echo "没有数据变化，跳过部署"

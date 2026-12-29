@@ -1,9 +1,9 @@
 /* 校招信息查询站 Service Worker：应用外壳缓存 + 数据网络优先 */
-const VERSION = 'v51';
+const VERSION = 'v52';
 const SHELL = `campus-jobs-shell-${VERSION}`;
 const DATA = `campus-jobs-data-${VERSION}`;
 const SHELL_FILES = [
-  './', './index.html', './assets/app.js', './assets/styles.css',
+  './', './index.html', './assets/app.js', './assets/tools-fallback.js', './assets/styles.css',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './tools/career/', './tools/ai/',
 ];
