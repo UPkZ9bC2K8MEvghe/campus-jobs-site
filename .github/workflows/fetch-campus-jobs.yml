@@ -184,6 +184,10 @@ jobs:
       - name: 抓取智联外部覆盖校验
         run: node scripts/fetch-external-coverage.mjs
 
+      # 宣讲会数据以前靠手动跑、经常过期（2026-12-29 时仍停在 11-21 的场次），并入每日流水线随构建更新
+      - name: 抓取高校宣讲会
+        run: node scripts/fetch-events.mjs
+
       - name: 构建站点
         run: npm run build
 

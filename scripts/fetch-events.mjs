@@ -5,7 +5,7 @@
  *   fairType=1 校内招聘会 / 3 空中宣讲会
  * 只保留未结束、且开始时间在未来 90 天内的场次。
  */
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const DATA_DIR = path.resolve(import.meta.dirname, '..', 'data');
@@ -53,21 +53,38 @@ async function fetchFairPage(base, fairType, pageNo) {
   return json.object;
 }
 
+// 单次 fetch 受网络波动影响大（2026-12-29 实测一次跑完 6/7 所学校整校 fetch failed，
+// 紧接着单测各校又全通），每页失败时重试 2 次再放弃，避免一次抖动就漏掉整所学校。
+async function fetchFairPageRetry(base, fairType, pageNo, tries = 3) {
+  let lastErr;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      return await fetchFairPage(base, fairType, pageNo);
+    } catch (e) {
+      lastErr = e;
+      if (i < tries) await new Promise((r) => setTimeout(r, 800 * 2 ** (i - 1) + Math.floor(Math.random() * 300)));
+    }
+  }
+  throw lastErr;
+}
+
 async function collectSchool(school) {
   const now = Date.now();
   const horizon = now + HORIZON_DAYS * 86400000;
   const out = [];
   const seen = new Set();
+  let okPages = 0;
 
   for (const fairType of ['1', '3']) {
     for (let p = 1; p <= MAX_PAGES; p++) {
       let obj;
       try {
-        obj = await fetchFairPage(school.base, fairType, p);
+        obj = await fetchFairPageRetry(school.base, fairType, p);
       } catch (e) {
         console.warn(`  ${school.name} 第 ${p} 页失败：${e.message}`);
         break;
       }
+      okPages += 1;
       const list = obj.list || [];
       if (!list.length) break;
       for (const it of list) {
@@ -99,7 +116,7 @@ async function collectSchool(school) {
       if (list.every((x) => x.isExpired === '1')) break;
     }
   }
-  return out;
+  return { rows: out, failed: okPages === 0 };
 }
 
 async function mapLimit(items, limit, fn) {
@@ -115,15 +132,28 @@ async function mapLimit(items, limit, fn) {
 }
 
 const results = await mapLimit(SCHOOLS, 3, async (s) => {
-  const rows = await collectSchool(s);
-  console.log(`${s.name}：${rows.length} 场未结束宣讲会`);
-  return rows;
+  const res = await collectSchool(s);
+  console.log(`${s.name}：${res.rows.length} 场未结束宣讲会${res.failed ? '（整校抓取失败，尝试沿用旧数据）' : ''}`);
+  return { school: s, ...res };
 });
 
-const events = results
-  .flat()
-  .filter((e) => e.title)
-  .sort((a, b) => a.start.localeCompare(b.start));
+// 整校抓取失败（网络抖动/站点临时不可用）时，沿用上次 events.json 里该校尚未结束的场次，
+// 避免一次失败就把这所学校的宣讲会全部抹掉
+let prevEvents = [];
+try {
+  const old = JSON.parse(await readFile(path.join(DATA_DIR, 'events.json'), 'utf8'));
+  if (Array.isArray(old.events)) prevEvents = old.events;
+} catch { /* 首次运行无旧文件 */ }
+const failedKeys = new Set(results.filter((r) => r.failed).map((r) => r.school.key));
+const nowMs = Date.now();
+const kept = prevEvents.filter((e) => failedKeys.has(e.schoolKey) && new Date(e.end || e.start).getTime() >= nowMs);
+if (kept.length) console.log(`抓取失败的学校沿用未过期旧场次 ${kept.length} 场`);
+
+const byId = new Map();
+for (const e of [...results.flatMap((r) => r.rows), ...kept]) {
+  if (e && e.title && !byId.has(e.id)) byId.set(e.id, e);
+}
+const events = [...byId.values()].sort((a, b) => a.start.localeCompare(b.start));
 
 const payload = {
   v: 1,
