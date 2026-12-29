@@ -11,7 +11,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const todayStr = `${TODAY.getFullYear()}-${pad(TODAY.getMonth() + 1)}-${pad(TODAY.getDate())}`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const SHARDS = 16;
+const SHARDS = 128;
 
 async function loadDetails(tab) {
   const all = {};

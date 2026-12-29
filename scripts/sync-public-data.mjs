@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const SITE = (process.env.SYNC_SOURCE || 'https://campus-jobs.pages.dev').replace(/\/$/, '');
-const SHARDS = 16;
+const SHARDS = 128;
 const FILES = [
   'jobs.json', 'internships.json', 'jobs-search.json', 'internships-search.json', 'facets.json', 'dashboard.json', 'soe.json',
   'changelog.json', 'docs.json', 'questions.json', 'reviews.json', 'external-hot.json',

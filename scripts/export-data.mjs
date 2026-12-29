@@ -12,6 +12,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { truncateNote } from './lib/note-clean.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -104,7 +105,7 @@ function mergeSupplement(jobs, supplement) {
 
 /* ---------- 详情分片（前端只加载命中 id 所在分片） ---------- */
 
-const SHARD_COUNT = 16; // 必须与 assets/app.js 的 DETAIL_SHARDS 保持一致
+const SHARD_COUNT = 128; // 必须与 assets/app.js 的 DETAIL_SHARDS 保持一致；分片越小单片加载越稳（大文件在部分网络会停滞）
 
 function shardOf(id) {
   let h = 0;
@@ -112,9 +113,22 @@ function shardOf(id) {
   return h % SHARD_COUNT;
 }
 
+// 写分片前统一削峰：官网/北森抓来的个别详情 note 可达 1.7MB、search 近 200KB 且从未被截断，
+// 导致单片 4.7MB——部分网络到 pages.dev 的大文件会停滞，点开公司详情就「加载超时」（2026-12 实测）。
+// 这里按既定设计给 note 封顶（truncateNote 幂等），search 只作合并回退保留前 4000 字（前端不读它）。
+function sanitizeDetail(detail) {
+  const out = { ...detail };
+  if (out.note) {
+    const trimmed = truncateNote(String(out.note));
+    if (trimmed) out.note = trimmed; else delete out.note;
+  }
+  if (typeof out.search === 'string' && out.search.length > 4000) out.search = out.search.slice(0, 4000);
+  return out;
+}
+
 async function writeDetailShards(tableKey, details) {
   const shards = Array.from({ length: SHARD_COUNT }, () => ({}));
-  for (const [id, detail] of Object.entries(details)) shards[shardOf(id)][id] = detail;
+  for (const [id, detail] of Object.entries(details)) shards[shardOf(id)][id] = sanitizeDetail(detail);
   await Promise.all(shards.map((s, i) =>
     writeFile(path.join(DATA_DIR, `${tableKey}-detail-${i}.json`), JSON.stringify(s), 'utf8')
   ));

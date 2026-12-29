@@ -13,7 +13,7 @@
   ];
   let dataBase = DATA_SOURCES[0];
   const PAGE_SIZE = 60;
-  const DETAIL_SHARDS = 16; // 必须与 scripts/export-data.mjs 的 SHARD_COUNT 一致
+  const DETAIL_SHARDS = 128; // 必须与 scripts/export-data.mjs 的 SHARD_COUNT 一致；分片越小单片加载越稳（大文件在部分网络会停滞）
   const NATIONWIDE = '__nationwide__';
   const STORAGE_KEY = 'campus-jobs-state-v2';
   const FAV_KEY = 'campus-jobs-favorites';
@@ -665,30 +665,68 @@
   }
 
   /* ---------- 加载 ---------- */
-  async function loadJSON(name, timeout = 8000) {
-    let lastErr;
-    const bases = [dataBase, ...DATA_SOURCES.filter((base) => base !== dataBase)];
-    for (const base of bases) {
-      const controller = new AbortController();
-      const local = base === 'data/';
-      const limit = local ? Math.max(timeout, 20000) : timeout;
-      const timer = setTimeout(() => controller.abort(), limit);
-      try {
-        // 镜像（jsDelivr @master / GitHub Pages）会按分支缓存到旧版本，再叠加浏览器 7 天缓存：
-        // 带 10 分钟粒度时间桶绕开既有缓存；同源 data/ 本身短缓存，直接取
-        const url = local ? `${base}${name}` : `${base}${name}?t=${Math.floor(Date.now() / 600000)}`;
-        const res = await fetch(url, { signal: controller.signal, cache: local ? 'default' : 'no-store' });
+  // 分源对冲加载（hedged requests）：同源优先，但如果 2.5 秒内没回来，就并行开跑镜像源，
+  // 谁先成功用谁。2026-12 实测部分网络到 pages.dev 的 data 文件会停滞 20s 以上，
+  // 旧的串行逻辑「20s 同源 + 8s 镜像 + 8s jsDelivr」会让一次点击拖到 36s 后直接报加载超时。
+  const SOURCE_HEDGE_MS = 2500;
+  const SOURCE_TIMEOUT_MS = 15000;
+
+  function fetchJSONFrom(base, name, timeout, controllers) {
+    const local = base === 'data/';
+    const controller = new AbortController();
+    controllers.push(controller);
+    const timer = setTimeout(() => controller.abort(), timeout);
+    // 镜像（jsDelivr @master / GitHub Pages）会按分支缓存到旧版本，再叠加浏览器 7 天缓存：
+    // 带 10 分钟粒度时间桶绕开既有缓存；同源 data/ 本身短缓存，直接取
+    const url = local ? `${base}${name}` : `${base}${name}?t=${Math.floor(Date.now() / 600000)}`;
+    return fetch(url, { signal: controller.signal, cache: local ? 'default' : 'no-store' })
+      .then((res) => {
         if (!res.ok) throw new Error(`${name} 加载失败: ${res.status}`);
-        const data = await res.json();
-        dataBase = base;
-        return data;
-      } catch (err) {
-        lastErr = err.name === 'AbortError' ? new Error(`${name} 加载超时`) : err;
-      } finally {
+        return res.json();
+      })
+      .then((data) => { clearTimeout(timer); return { data, base }; })
+      .catch((err) => {
         clearTimeout(timer);
+        throw err.name === 'AbortError' ? new Error(`${name} 加载超时`) : err;
+      });
+  }
+
+  function loadJSON(name, timeout = 8000) {
+    const bases = [dataBase, ...DATA_SOURCES.filter((base) => base !== dataBase)];
+    const perSource = Math.max(timeout, SOURCE_TIMEOUT_MS);
+    return new Promise((resolve, reject) => {
+      const controllers = [];
+      const timers = [];
+      let next = 0;
+      let failed = 0;
+      let settled = false;
+      let lastErr;
+      const settle = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        timers.forEach(clearTimeout);
+        controllers.forEach((c) => c.abort());
+        fn(value);
+      };
+      const start = () => {
+        if (settled || next >= bases.length) return;
+        const base = bases[next++];
+        fetchJSONFrom(base, name, perSource, controllers).then(({ data }) => {
+          dataBase = base;
+          settle(resolve, data);
+        }, (err) => {
+          lastErr = err;
+          failed += 1;
+          if (settled) return;
+          if (failed >= bases.length) settle(reject, lastErr);
+          else if (next < bases.length) start(); // 某个源快速失败（404/断网）就不等对冲计时器
+        });
+      };
+      start();
+      for (let i = 1; i < bases.length; i++) {
+        timers.push(setTimeout(() => { if (!settled) start(); }, SOURCE_HEDGE_MS * i));
       }
-    }
-    throw lastErr;
+    });
   }
 
   // 专供本站自有数据（season-history / season-timeline）：镜像站同步有延迟，

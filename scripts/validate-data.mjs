@@ -11,7 +11,7 @@ import { decodeRows } from './export-data.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
-const SHARD_COUNT = 16;
+const SHARD_COUNT = 128;
 
 const errors = [];
 const warns = [];
@@ -96,6 +96,9 @@ async function checkShards(tab, rows) {
       if (detailIds.has(id)) fail(`详情 id 重复出现在多个分片：${id}`);
       if (shardHash(id) !== i) fail(`${name} 中的 ${id} 哈希落在 ${shardHash(id)}，分片错位`);
       if (!detail || typeof detail !== 'object' || Array.isArray(detail)) fail(`${name} 中 ${id} 详情不是对象`);
+      // 单条详情过大会让整片分片变成大文件：部分网络到 pages.dev 的大文件会停滞，表现为点开公司详情「加载超时」
+      const detailBytes = detail && typeof detail === 'object' ? Buffer.byteLength(JSON.stringify(detail)) : 0;
+      if (detailBytes > 400 * 1024) warn(`${name} 中 ${id} 详情过大（${Math.round(detailBytes / 1024)}KB），检查 note 是否漏截断`);
       detailIds.add(id);
       shardRows += 1;
     }
