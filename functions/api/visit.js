@@ -5,11 +5,16 @@
 // 真正的兜底限速靠 Cloudflare WAF 限速规则（见 重要信息/2026-12-29-安全加固与反爬防护记录.md）。
 // 需要在 Cloudflare Pages 项目里绑定 D1 数据库，变量名 VISITS_DB（见 重要信息/访问量统计说明.md）。
 
+// 共享 D1 库 site-stats：多站共用一个 database_id，用 site 列做隔离。
+const SITE = 'campus-jobs';
+
 const SCHEMA = `CREATE TABLE IF NOT EXISTS visitors (
-  id TEXT PRIMARY KEY,
+  site TEXT NOT NULL,
+  id TEXT NOT NULL,
   first_seen TEXT NOT NULL,
-  day TEXT NOT NULL
-)`;
+  day TEXT NOT NULL,
+  PRIMARY KEY (site, id)
+) WITHOUT ROWID`;
 
 const MAX_BODY_BYTES = 1024;
 const RATE_WINDOW_MS = 60_000;
@@ -40,12 +45,14 @@ let schemaReady = false;
 async function ensureSchema(db) {
   if (schemaReady) return;
   await db.prepare(SCHEMA).run();
-  await db.prepare('CREATE INDEX IF NOT EXISTS idx_visitors_day ON visitors(day)').run();
+  // 兼容旧表（此前只有 id / first_seen / day 三列）：幂等补 site 列，已有该列时忽略报错
+  try { await db.prepare("ALTER TABLE visitors ADD COLUMN site TEXT NOT NULL DEFAULT 'campus-jobs'").run(); } catch { /* 列已存在 */ }
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_visitors_site_day ON visitors(site, day)').run();
   schemaReady = true;
 }
 
 async function totals(db, day) {
-  const row = await db.prepare('SELECT COUNT(*) AS total, SUM(CASE WHEN day = ?1 THEN 1 ELSE 0 END) AS today FROM visitors').bind(day).first();
+  const row = await db.prepare('SELECT COUNT(*) AS total, SUM(CASE WHEN day = ?2 THEN 1 ELSE 0 END) AS today FROM visitors WHERE site = ?1').bind(SITE, day).first();
   return { total: row?.total || 0, today: row?.today || 0 };
 }
 
@@ -98,8 +105,8 @@ export async function onRequestPost({ request, env }) {
     const salt = env.VISIT_SALT || 'campus-jobs';
     const id = await sha256(`${salt}|${ip}|${device}`);
     const day = cnDay();
-    const res = await db.prepare('INSERT OR IGNORE INTO visitors (id, first_seen, day) VALUES (?1, ?2, ?3)')
-      .bind(id, new Date().toISOString(), day).run();
+    const res = await db.prepare('INSERT OR IGNORE INTO visitors (site, id, first_seen, day) VALUES (?1, ?2, ?3, ?4)')
+      .bind(SITE, id, new Date().toISOString(), day).run();
     const t = await totals(db, day);
     return json({ ...t, isNew: (res.meta?.changes || 0) > 0 });
   } catch (e) {

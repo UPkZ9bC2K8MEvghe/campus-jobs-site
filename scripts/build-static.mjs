@@ -12,7 +12,8 @@ await mkdir(DIST, { recursive: true });
 // 只在构建期使用的源数据，不随站点发布（Cloudflare Pages 单文件上限 25 MiB）
 // data/archive 是给人下载的数据资产（每日全量快照，90 天累计约 68 MB），站点不需要，也不该每次部署都传一遍
 // data/history 是批次观测流水账（仅构建期统计用，当月明文会涨到 60+ MiB，前端与公开 API 均不读取）
-const SKIP = ['data/supplement.json', 'data/docs-revisions.json', 'data/bitable-revisions.json', 'data/archive', 'data/history'];
+// data/feishu-raw 是飞书原始记录快照（断供恢复用），data/export-status.json 是运维状态，data/ats-discovery.json 是 ATS 发现报告，都不发到站点
+const SKIP = ['data/supplement.json', 'data/docs-revisions.json', 'data/bitable-revisions.json', 'data/archive', 'data/history', 'data/feishu-raw', 'data/export-status.json', 'data/ats-discovery.json', 'data/notices.json', 'data/notice-state.json', 'data/notice-sources.json'];
 
 for (const name of FILES) {
   const from = path.join(ROOT, name);

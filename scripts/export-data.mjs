@@ -1307,6 +1307,15 @@ async function saveBitableCache(probe, fullExport) {
   process.stdout.write('  → bitable-revisions.json（增量基线已更新）\n');
 }
 
+// 导出状态落盘：live=本次直读飞书；degraded=飞书不可读，已用已落库数据续跑；skip=表未变复用缓存
+async function writeExportStatus(status) {
+  await writeFile(path.join(DATA_DIR, 'export-status.json'), JSON.stringify(status, null, 2) + '\n', 'utf8');
+  if (status.mode === 'degraded') {
+    process.stdout.write(`::warning::飞书数据源不可用，本次已用已落库数据续跑（${status.errors.join('；')}）\n`);
+  }
+  process.stdout.write(`  → export-status.json（${status.mode}）\n`);
+}
+
 async function main() {
   await mkdir(DATA_DIR, { recursive: true });
   if (process.argv.includes('--merge-only')) return mergeOnly();
@@ -1315,6 +1324,7 @@ async function main() {
   const prevJobs = await readPreviousJobs();
   const facets = {};
   const data = {};
+  const status = { at: new Date().toISOString(), mode: 'live', tables: {}, errors: [] };
 
   // 优先用自建应用直读多维表格（CI 无 lark-cli），失败或未配置时回退 lark-cli
   let appToken = null;
@@ -1342,6 +1352,9 @@ async function main() {
         await mergeOnly();
       }
       await saveBitableCache(probe, false);
+      status.mode = 'skip';
+      status.tables = Object.fromEntries(TABLES.map((t) => [t.key, 'skip']));
+      await writeExportStatus(status);
       process.stdout.write('全部完成（飞书表格无需重新读取）\n');
       return;
     }
@@ -1362,7 +1375,25 @@ async function main() {
         usedFullExport = true;
       }
     }
-    if (!exported) exported = await exportTable(table, appToken);
+    if (!exported) {
+      try {
+        exported = await exportTable(table, appToken);
+        status.tables[table.key] = 'live';
+      } catch (e) {
+        // 断源兜底：飞书表读不到（权限收回/删表/接口异常）时改用已落库数据续跑，
+        // 继续合并当日官网补充，保证流水线不中断、站点不停更
+        process.stdout.write(`  ⚠ ${table.key} 飞书读取失败（${e.message}），改用已落库数据续跑\n`);
+        status.errors.push(`${table.key}: ${e.message}`);
+        status.tables[table.key] = 'fallback';
+        const previous = await loadRowsWithDetails(table.key).catch(() => null);
+        if (!previous || !previous.rows.length) {
+          throw new Error(`${table.key} 飞书读取失败且没有已落库数据可回退：${e.message}`);
+        }
+        exported = { rows: previous.rows, details: previous.details };
+      }
+    } else if (!status.tables[table.key]) {
+      status.tables[table.key] = 'live';
+    }
     if (exported.fetchedCount != null) {
       process.stdout.write(`  ${table.key} 增量读取: ${exported.fetchedCount} 条, 更新 ${exported.changedCount} 条\n`);
     }
@@ -1393,13 +1424,28 @@ async function main() {
   process.stdout.write(`  → facets.json / dashboard.json / changelog.json（新增 ${changelog.addedCount} / 下架 ${changelog.removedCount}）\n`);
 
   process.stdout.write(`导出央国企名录…\n`);
-  const soe = await exportSOE(appToken);
-  await writeFile(path.join(DATA_DIR, 'soe.json'), JSON.stringify(soe), 'utf8');
-  process.stdout.write(`  → soe.json (${soe.length} 条)\n`);
+  try {
+    const soe = await exportSOE(appToken);
+    if (soe.length) {
+      await writeFile(path.join(DATA_DIR, 'soe.json'), JSON.stringify(soe), 'utf8');
+      process.stdout.write(`  → soe.json (${soe.length} 条)\n`);
+      status.tables.soe = 'live';
+    } else {
+      process.stdout.write('  ⚠ 央国企名录返回 0 条，保留已有 soe.json\n');
+      status.tables.soe = 'fallback';
+      status.errors.push('soe: 返回 0 条');
+    }
+  } catch (e) {
+    process.stdout.write(`  ⚠ 央国企名录读取失败（${e.message}），沿用已有 soe.json\n`);
+    status.tables.soe = 'fallback';
+    status.errors.push(`soe: ${e.message}`);
+  }
 
   process.stdout.write(`导出文档栏目…\n`);
   await exportDocs();
   if (probe) await saveBitableCache(probe, usedFullExport);
+  if (Object.values(status.tables).some((v) => v === 'fallback')) status.mode = 'degraded';
+  await writeExportStatus(status);
   process.stdout.write('全部完成\n');
 }
 
@@ -1411,4 +1457,4 @@ if (isMain) {
   });
 }
 
-export { encodeRows, decodeRows };
+export { encodeRows, decodeRows, BASE_TOKEN, TABLES, SOE_TABLE, feishuAppCredentials, feishuTenantToken };

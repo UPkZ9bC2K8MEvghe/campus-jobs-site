@@ -538,6 +538,7 @@ async function collectZhiye(src, signal) {
 
   /* 自动翻到短页，企业配置中的 pages 不再决定抓取完整性。 */
   const all = await zhiyeList(host, src.portalId, null, ATS_PAGE_LIMIT, true, signal);
+  zhiyeSignatures.set(src.key, zhiyeSigOf(all));
 
   /* 按地区计数，只查有岗位的叶子地区，给岗位补城市 */
   const cityByJob = new Map();
@@ -600,6 +601,33 @@ async function collectZhiye(src, signal) {
     }));
   });
   return rows;
+}
+
+/* 北森列表指纹探针：总数 + 首屏 50 个岗位 Id 的哈希。
+ * 每天先打 1 次首页，与上次完整抓取的指纹一致就沿用旧数据（同 Moka 标题集探针），
+ * 只有岗位新增/下架才重新完整翻页，避免 800+ 北森源每天全量抓取。
+ * 只存哈希不存 Id 列表，避免 fetch-health.json 膨胀。
+ */
+const zhiyeSignatures = new Map(); // src.key -> { count, hash }
+const ZHIYE_SIG_PAGE_SIZE = 50;
+const zhiyeHash = (ids) => createHash('sha1').update(ids.join(',')).digest('hex').slice(0, 16);
+
+const zhiyeSigOf = (list) => ({
+  count: list.length,
+  hash: zhiyeHash(list.slice(0, ZHIYE_SIG_PAGE_SIZE).map((it) => String(it.Id))),
+});
+
+async function probeZhiyeList(src) {
+  try {
+    const j = await zhiyePost(src.host, '/api/Jobad/GetJobAdPageList', {
+      PageIndex: 0, PageSize: ZHIYE_SIG_PAGE_SIZE, Category: ['2'], KeyWords: '', SpecialType: 0,
+      PortalId: src.portalId || '', DisplayFields: ['Category', 'Kind', 'PostDate'],
+    }, AbortSignal.timeout(ZHIYE_REQUEST_TIMEOUT_MS));
+    const arr = Array.isArray(j.Data) ? j.Data : [];
+    return { count: Number.isFinite(Number(j.Count)) ? Number(j.Count) : arr.length, ids: arr.map((it) => String(it.Id)) };
+  } catch {
+    return null; // 探针失败回退完整抓取
+  }
 }
 
 /* ---------- Moka：通用校招官网（浏览器渲染） ----------
@@ -1513,6 +1541,20 @@ async function run() {
         durationMs: 0, error: '', unchanged: true, skipped: true,
       };
     }
+    // 北森增量探针：只取首页（1 次请求）比对「总数 + 首屏 Id 序列」，一致就复用旧数据
+    if (!force && prev.length && src.collect === collectZhiye && prevEntry?.zhiyeSig) {
+      const probeStarted = Date.now();
+      const sig = await probeZhiyeList(src);
+      const old = prevEntry.zhiyeSig;
+      const same = sig && old && sig.count === old.count && old.hash && zhiyeHash(sig.ids) === old.hash;
+      if (same) {
+        console.log(`无变化，沿用上次 ${prev.length} 条（探针 ${((Date.now() - probeStarted) / 1000).toFixed(1)}s）`);
+        return {
+          src, rows: prev, status: 'cached', freshCount: 0, attempts: 1,
+          durationMs: Date.now() - probeStarted, error: '', unchanged: true,
+        };
+      }
+    }
     // 增量探针：Moka 源只渲染列表、不进详情。标题集与上次一致 → 直接复用上次完整数据
     // （含原 updatedAt），跳过耗时的详情点击。探针失败（null）则回退完整抓取。
     if (!force && prev.length && src.collect === collectMoka) {
@@ -1615,6 +1657,7 @@ async function run() {
         : (failed ? (Number(prev?.consecutiveFailures) || 0) + 1 : 0),
       lastSuccessAt: (h.status === 'ok' || h.status === 'cached') ? now : (prev?.lastSuccessAt || null),
       lastFailureAt: failed ? now : (prev?.lastFailureAt || null),
+      zhiyeSig: zhiyeSignatures.get(src.key) || prev?.zhiyeSig || undefined,
     }];
   }));
   const sources = onlyKeys

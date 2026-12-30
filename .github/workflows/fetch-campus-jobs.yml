@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   # 当日去重：兜底 cron 触发时，若北京时间当天已经产过一次"每日更新"数据提交就直接跳过，
-  # 避免重复抓取（实测单次约 14 分钟计费时长：guard 1 + 5 分片各 2 + deploy 3）与重复部署。手动 dispatch 永远照跑。
+  # 避免重复抓取（实测单次约 14 分钟计费时长：guard 1 + 5 分片各 2 + deploy 3，拆 10 分片后墙钟更短）与重复部署。手动 dispatch 永远照跑。
   guard:
     if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs'
     runs-on: ubuntu-latest
@@ -64,17 +64,17 @@ jobs:
           ALERT_STAGE: 当日去重检查
         run: node scripts/notify-failure.mjs
 
-  # 5 个分片并行抓取：每个 runner 独立起浏览器，墙钟约降为单机 1/5
+  # 10 个分片并行抓取：每个 runner 独立起浏览器，墙钟约降为单机 1/10
   fetch:
     # 公开镜像仓库只发布静态站点，不重复执行抓取（抓取与 Cloudflare 部署仅在私有仓库运行）
     needs: guard
     if: github.repository == 'UPkZ9bC2K8MEvghe/campus-jobs' && needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
 
@@ -98,7 +98,7 @@ jobs:
           node -e "const fs=require('node:fs');const {chromium}=require('playwright');process.exit(fs.existsSync(chromium.executablePath())?0:1)" || npx playwright install --with-deps chromium
 
       - name: 抓取分片 ${{ matrix.shard }}
-        run: node scripts/fetch-official.mjs --shard=${{ matrix.shard }}/5
+        run: node scripts/fetch-official.mjs --shard=${{ matrix.shard }}/10
         env:
           # 分片内浏览器源并发；事件驱动等待后单源耗时大降，2 核 runner 取 6
           BROWSER_CONCURRENCY: '6'
@@ -158,6 +158,30 @@ jobs:
         env:
           FETCH_ALERT_WEBHOOK: ${{ secrets.FETCH_ALERT_WEBHOOK }}
 
+      # 公告型来源（高校就业网等）：归一化后写入 data/supplement.json（source=notice）
+      - name: 抓取公告型来源
+        continue-on-error: true
+        timeout-minutes: 15
+        run: node scripts/fetch-notices.mjs
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_FALLBACK_API_KEY: ${{ secrets.LLM_FALLBACK_API_KEY }}
+          LLM_FALLBACK_BASE_URL: ${{ secrets.LLM_FALLBACK_BASE_URL }}
+          LLM_FALLBACK_MODEL: ${{ secrets.LLM_FALLBACK_MODEL }}
+          LLM_FALLBACK2_API_KEY: ${{ secrets.LLM_FALLBACK2_API_KEY }}
+          LLM_FALLBACK2_BASE_URL: ${{ secrets.LLM_FALLBACK2_BASE_URL }}
+          LLM_FALLBACK2_MODEL: ${{ secrets.LLM_FALLBACK2_MODEL }}
+
+      # 第三方数据源（飞书表）断供兜底：先把原始 records 原样快照到 data/feishu-raw/，
+      # 后续 export-data 读不到表时用已落库数据续跑，保证站点不停更
+      - name: 飞书原始记录快照
+        run: node scripts/snapshot-feishu.mjs
+        env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+
       - name: 同步飞书多维表格与文档
         run: node scripts/export-data.mjs --incremental
         env:
@@ -197,6 +221,9 @@ jobs:
         run: node scripts/archive-to-release.mjs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 自建数据源覆盖率报表
+        run: node scripts/coverage-report.mjs
 
       - name: 提交并推送数据
         run: |

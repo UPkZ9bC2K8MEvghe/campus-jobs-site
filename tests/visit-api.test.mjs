@@ -12,18 +12,19 @@ function createDb() {
         params: [],
         bind(...args) { stmt.params = args; return stmt; },
         async run() {
-          if (/CREATE TABLE|CREATE INDEX/i.test(sql)) return { meta: {} };
+          if (/CREATE TABLE|CREATE INDEX|ALTER TABLE/i.test(sql)) return { meta: {} };
           if (/INSERT OR IGNORE/i.test(sql)) {
-            const [id, firstSeen, day] = stmt.params;
-            if (rows.has(id)) return { meta: { changes: 0 } };
-            rows.set(id, { firstSeen, day });
+            const [site, id, firstSeen, day] = stmt.params;
+            const key = `${site}|${id}`;
+            if (rows.has(key)) return { meta: { changes: 0 } };
+            rows.set(key, { firstSeen, day });
             return { meta: { changes: 1 } };
           }
           throw new Error(`unexpected sql: ${sql}`);
         },
         async first() {
           if (/SELECT COUNT/i.test(sql)) {
-            const day = stmt.params[0];
+            const day = stmt.params[1];
             let total = 0;
             let today = 0;
             for (const r of rows.values()) { total += 1; if (r.day === day) today += 1; }

@@ -4,10 +4,10 @@
   "site": "https://campus-jobs.pages.dev",
   "asOf": "2026-12-29T23:01:51.243Z",
   "counts": {
-    "jobs": 8837,
+    "jobs": 8848,
     "internships": 2039,
-    "companies": 7888,
-    "companyNames": 9843,
+    "companies": 7892,
+    "companyNames": 9854,
     "questions": 60,
     "reviews": 12
   },
@@ -30,8 +30,8 @@
     {
       "path": "/data/jobs.json",
       "format": "rows-v3",
-      "rows": 8837,
-      "bytes": 2370693,
+      "rows": 8848,
+      "bytes": 2411829,
       "title": "校招岗位列表",
       "desc": "全部校招岗位，含公司、届次、批次、城市、学历、截止时间、投递地址。数据量大，建议配合详情分片使用。"
     },
@@ -46,8 +46,8 @@
     {
       "path": "/data/jobs-detail-{0..127}.json",
       "format": "json",
-      "rows": 8837,
-      "bytes": 14491671,
+      "rows": 8848,
+      "bytes": 14533111,
       "title": "校招岗位详情分片",
       "desc": "按岗位 id 直接取值的 map，共 128 个分片。含公告链接、投递入口、专业要求与公告正文摘要。"
     },
@@ -63,7 +63,7 @@
       "path": "/data/facets.json",
       "format": "json",
       "rows": null,
-      "bytes": 43574,
+      "bytes": 43630,
       "title": "筛选维度聚合",
       "desc": "行业、城市、企业性质、学历、批次等维度的取值与计数，可用于自建筛选器或做分布分析。"
     },
@@ -71,7 +71,7 @@
       "path": "/data/dashboard.json",
       "format": "json",
       "rows": null,
-      "bytes": 6734,
+      "bytes": 6679,
       "title": "站点统计快照",
       "desc": "总量卡片、热门岗位关键词、城市分布、近期截止岗位。适合做概览类展示。"
     },
@@ -103,7 +103,7 @@
       "path": "/data/ats-companies.json",
       "format": "json",
       "rows": null,
-      "bytes": 86070,
+      "bytes": 355654,
       "title": "ATS 企业清单",
       "desc": "已知使用第三方招聘系统（ATS）的企业，便于按系统类型做定向抓取。"
     },
