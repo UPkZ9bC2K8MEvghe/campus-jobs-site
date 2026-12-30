@@ -1,10 +1,20 @@
 {
-  "updatedAt": "2026-12-30T05:12:37.584Z",
+  "updatedAt": "2026-12-30T23:30:50.436Z",
   "keepDays": 7,
   "note": "飞书多维表格原始 records 每日快照（jobs / internships / soe，gzip 后的 JSON）。仓库内只保留最近 keepDays 天，更早的在 GitHub Release 的 feishu-raw-archive 里。",
   "releaseTag": "feishu-raw-archive",
-  "count": 1,
+  "count": 2,
   "snapshots": [
+    {
+      "counts": {
+        "jobs": 10173,
+        "internships": 2394,
+        "soe": 200
+      },
+      "date": "2026-12-31",
+      "bytes": 3294793,
+      "kb": 3218
+    },
     {
       "counts": {
         "jobs": 10156,
