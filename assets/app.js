@@ -2540,6 +2540,7 @@
   function bindEvents() {
     window.addEventListener('popstate', onPopState);
     for (const tab of el.tabs) tab.addEventListener('click', (e) => {
+      if (tab.dataset.external !== undefined) return; // 外链型导航（如 /daily/）：交还浏览器默认跳转
       if (tab.dataset.view === 'tools') { e.preventDefault(); openToolSheet(state.tool || 'career'); return; }
       if (state.view !== tab.dataset.view) switchView(tab.dataset.view);
     });

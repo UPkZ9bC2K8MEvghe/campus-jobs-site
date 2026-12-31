@@ -278,7 +278,10 @@ const relatedLinks = (list, self) => list
 for (const rec of records) {
   const { company, main, openJobs, openInterns, cities, batches, years, degrees, industries, majors, deadline } = rec;
 
-  const positionList = (rows) => rows.flatMap((r) => r.positions.map((p) => `<li>${esc(p)}${r.cities.length ? ` <span style="color:#8b93a1">· ${esc(r.cities.slice(0, 6).join('、'))}</span>` : ''}</li>`)).join('');
+  const positionList = (rows, type) => rows.flatMap((r) => {
+    const detail = `${SITE}/${type}/${encodeURIComponent(r.id)}`;
+    return r.positions.map((p, i) => `<li>${esc(p)}${r.cities.length ? ` <span style="color:#8b93a1">· ${esc(r.cities.slice(0, 6).join('、'))}</span>` : ''}${i === 0 ? ` <a href="${detail}">岗位详情</a>` : ''}</li>`);
+  }).join('');
 
   const inSiteUrl = `${SITE}/?q=${encodeURIComponent(company)}`;
   const indLinks = relatedLinks(byIndustry.get(industries[0]) || [], company);
@@ -298,8 +301,8 @@ for (const rec of records) {
 <dt>投递截止</dt><dd>${esc(deadline)}</dd>
 </dl></section>
 <p><a class="btn" href="${inSiteUrl}">在站内查看 ${esc(company)} 全部岗位</a>${cities[0] ? `<a class="btn ghost" href="${SITE}/?c=${encodeURIComponent(cities[0])}">${esc(cities[0])} 校招岗位</a>` : ''}${main.sourceUrl ? `<a class="btn ghost" href="${esc(main.sourceUrl)}" rel="nofollow noopener" target="_blank">官方招聘公告</a>` : ''}</p>
-${openJobs ? `<section class="card"><h2>校招岗位（${openJobs}）</h2><ul>${positionList(rec.jobs)}</ul></section>` : ''}
-${openInterns ? `<section class="card"><h2>实习岗位（${openInterns}）</h2><ul>${positionList(rec.internships)}</ul></section>` : ''}
+${openJobs ? `<section class="card"><h2>校招岗位（${openJobs}）</h2><ul>${positionList(rec.jobs, 'jobs')}</ul></section>` : ''}
+${openInterns ? `<section class="card"><h2>实习岗位（${openInterns}）</h2><ul>${positionList(rec.internships, 'internships')}</ul></section>` : ''}
 ${majors.length ? `<section class="card"><h2>专业要求</h2><p>${majors.map((m) => esc(m)).join('<br>')}</p></section>` : ''}
 ${indLinks ? `<section class="card"><h2>同行业企业（${esc(industries[0])}）</h2><p class="rel">${indLinks}</p></section>` : ''}
 ${toolsCardHtml(company, main, (rec.jobs[0] || rec.internships[0])?.positions?.[0])}
