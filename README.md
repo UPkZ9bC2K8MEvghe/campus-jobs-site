@@ -12,6 +12,7 @@
 - **多维筛选**：城市 / 行业 / 企业性质 / 学历 / 届别 / 截止时间，筛选结果可分享（URL 参数）。
 - **企业静态页**：每家企业一个详情页（共 7500+），方便搜索引擎收录。
 - **静态信源层**：每个在招岗位一个静态详情页（`/jobs/<id>`、`/internships/<id>`），另有每日更新页（`/daily/`、`/daily/YYYY-MM-DD/`）与每日快照对比（新增 / 下线 / 当日截止 / 当日更新），供搜索引擎与 AI 检索引用。
+- **信源聚合页**：截止日历 `/deadline/`、按城市 `/city/`（含热门城市分届别页）、按行业 `/industry/`、面试题库 `/questions/`（一题一页）、面经分享 `/reviews/`、公司面经真题 `/interview/`（1018 家）、宣讲会日程 `/events/`；首页导航有「每日更新」入口，`npm run submit:indexnow` 可向 IndexNow 推送 sitemap。
 - **求职资料**：60+ 高频面试题与参考答案、12 家企业面经。
 - **离线可用**：Service Worker 缓存页面与数据，可安装为 PWA。
 - **SEO / AI 友好**：sitemap、RSS、`robots.txt`、`llms.txt`、结构化数据。
